@@ -87,7 +87,7 @@ b,strong{color:var(--gold);font-weight:600}
 .row .tot small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.1em;
   color:var(--dim);text-transform:uppercase;margin-top:5px}
 .nmline{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.md{width:15px;height:15px;flex:none;display:block}
+.md{width:15px;height:15px;flex:none;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.55))}
 .meds{display:inline-flex;gap:5px;align-items:center}
 .rhead{display:grid;grid-template-columns:28px 1fr 138px 84px;gap:14px;padding:9px 16px;
   border:1px solid var(--line);border-bottom:0;background:var(--bg2);
@@ -102,8 +102,7 @@ b,strong{color:var(--gold);font-weight:600}
   display:none;justify-content:center;padding:22px 16px;overflow-y:auto}
 .ovl.on{display:flex}
 .detail{background:#170c11;border:1px solid var(--line);max-width:700px;width:100%;padding:30px 30px 34px;
-  position:relative;margin:auto;box-shadow:0 30px 90px rgba(0,0,0,.75);
-  animation:pop .3s cubic-bezier(.2,.9,.3,1)}
+  position:relative;margin:auto;box-shadow:0 30px 90px rgba(0,0,0,.75)}
 @keyframes pop{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .detail h3{font-size:clamp(23px,5vw,31px);margin:0 0 3px}
 .ep2{font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);
@@ -116,11 +115,14 @@ b,strong{color:var(--gold);font-weight:600}
   font-size:16px}
 .mark b{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.22em;color:var(--gold2);
   text-transform:uppercase;margin-bottom:7px;font-weight:400}
-.ords{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 4px}
-.ordb{border:1px solid var(--gold2);padding:5px 10px 5px 8px;font-family:var(--sans);font-size:10px;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:rgba(230,194,102,.06);
-  display:inline-flex;align-items:center;gap:6px}
-.ordb em{font-style:normal;color:var(--dim);text-transform:none;letter-spacing:0;font-size:10.5px}
+.ords{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:1px;margin:20px 0 4px;
+  background:rgba(230,194,102,.14);border:1px solid var(--line)}
+.ordb{padding:11px 13px 12px;background:linear-gradient(176deg,rgba(38,30,26,.5),rgba(20,16,15,.34));
+  display:grid;grid-template-columns:auto 1fr;column-gap:9px;row-gap:3px;align-items:start}
+.ordb .md{grid-row:1/3;margin-top:2px}
+.ordb b{font-family:var(--sans);font-size:10px;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--gold);font-weight:400;line-height:1.35}
+.ordb em{font-style:normal;color:var(--dim);font-size:13.5px;line-height:1.4;text-wrap:pretty}
 .xbtn{position:absolute;top:10px;right:15px;font-family:var(--sans);font-size:19px;color:var(--gold2);
   cursor:pointer;padding:6px;line-height:1}
 
@@ -181,8 +183,10 @@ b,strong{color:var(--gold);font-weight:600}
   border-bottom:1px solid rgba(230,194,102,.09);font-size:14.5px;align-items:baseline}
 .reg .rr:last-child{border-bottom:0}
 .reg .rr .a{color:var(--gold)}
-.reg .rr .b{color:var(--dim);font-size:13.5px}
-.reg .rr .b i{font-style:normal;color:var(--ink);opacity:.8}
+.reg .rr .b{color:var(--dim);font-size:13.5px;display:grid;gap:3px}
+.reg .rr .b .why{color:var(--ink);opacity:.92}
+.reg .rr .b i{font-style:normal;color:var(--gold2);font-family:var(--sans);font-size:11px;
+  letter-spacing:.07em}
 
 /* гадатели */
 .bt{margin:0 0 32px;padding-bottom:24px;border-bottom:1px solid rgba(230,194,102,.09)}
@@ -255,35 +259,507 @@ footer{padding:48px 0 80px;text-align:center;color:var(--dim);font-family:var(--
   .chartbox svg{height:170px}
   .detail{padding:26px 18px 28px}
 }
+
+/* ============== МАТЕРИАЛ: КАМЕНЬ, СВЕТ, ОГОНЬ ============== */
+nav,main,footer{position:relative;z-index:1}
+#tex,#tex2{position:fixed;inset:0;z-index:0;pointer-events:none;background-repeat:repeat}
+#tex{opacity:.11;background-size:1000px 1000px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000'><filter id='v' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='turbulence' baseFrequency='0.02 0.1' numOctaves='5' seed='17' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 .84 0 0 0 0 .68 0 0 0 0 .40 -9 0 0 0 .78'/></filter><rect width='1000' height='1000' filter='url(%23v)'/></svg>")}
+#tex2{opacity:.07;background-size:180px 180px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 .6 0 0 0 0 .55 0 0 0 0 .48 .3 0 0 0 -.03'/></filter><rect width='180' height='180' filter='url(%23g)'/></svg>")}
+.shaft{position:fixed;top:-25vh;left:26vw;width:52vw;height:165vh;z-index:0;pointer-events:none;
+  background:linear-gradient(102deg,transparent 4%,rgba(255,240,205,.055) 26%,rgba(255,234,186,.022) 52%,rgba(255,232,180,.006) 68%,transparent 84%);
+  animation:shaft 38s ease-in-out infinite}
+@keyframes shaft{0%,100%{transform:translateX(-3vw) skewX(-11deg);opacity:.55}50%{transform:translateX(4vw) skewX(-11deg);opacity:1}}
+
+/* резьба по камню */
+h1,h2,.finq,.detail h3{text-shadow:0 1px 0 rgba(255,246,220,.11),0 -1px 1px rgba(0,0,0,.82)}
+nav{background-image:repeating-linear-gradient(90deg,rgba(246,226,173,.028) 0 1px,rgba(0,0,0,.17) 1px 3px,transparent 3px 10px)}
+
+/* меандр на переходах между ярусами */
+section{position:relative}
+section:not(.hero)::before{content:'';position:absolute;top:16px;left:0;right:0;height:5px;pointer-events:none;
+  background-image:radial-gradient(circle 2.5px at 1.5px 50%,rgba(246,226,173,.8),transparent 100%),
+    linear-gradient(90deg,rgba(230,194,102,.42) 0,rgba(230,194,102,.1) 40%,transparent 74%);
+  background-position:0 50%,0 50%;background-size:100% 5px,100% 1px;background-repeat:no-repeat}
+section:not(.hero){padding-top:96px}
+
+/* литой металл на главных цифрах */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .bigno,.prize .w,.hstats .v,.four .v,.mini .mv{background-image:linear-gradient(176deg,#fff6da 2%,#f0d28a 22%,#e6c266 42%,#a9802f 62%,#f3dd9d 80%,#8a6428 100%);
+    background-size:100% 240%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .bigno{animation:sheen 13s ease-in-out infinite}
+}
+@keyframes sheen{0%,100%{background-position:50% 0}50%{background-position:50% 100%}}
+
+/* оживающая плита в строю */
+.row{transition:background .2s,transform .22s,box-shadow .22s}
+.row:hover{background:var(--bg3);transform:translateY(-1px);z-index:2;
+  box-shadow:inset 0 1px 0 rgba(246,226,173,.15),0 8px 22px rgba(0,0,0,.5)}
+.row:hover .nm{color:#f6e2ad}
+.ordb .md{width:17px;height:17px}
+.reg .rr .a{display:flex;align-items:center;gap:9px}
+.rmd{width:18px;height:18px;flex:none}
+
+/* жаровня раскаляется */
+.embers{position:absolute;left:0;right:0;bottom:0;height:300px;width:100%;pointer-events:none;opacity:.9}
+.hero::after{content:'';position:absolute;left:50%;bottom:-30px;width:min(1080px,124%);height:300px;
+  transform:translateX(-50%);pointer-events:none;z-index:-1;
+  background:radial-gradient(62% 100% at 50% 100%,rgba(255,120,36,.13),rgba(255,100,20,.045) 42%,transparent 74%);
+  animation:heat 7s ease-in-out infinite}
+#t5::after{content:'';position:absolute;left:-8%;right:-8%;top:18%;height:64%;pointer-events:none;z-index:-1;
+  background:radial-gradient(48% 38% at 28% 62%,rgba(206,196,176,.05),transparent 70%),
+    radial-gradient(44% 34% at 74% 38%,rgba(196,176,156,.04),transparent 70%);
+  animation:drift 28s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(2%,-2%) scale(1.07)}}
+.bar.now{box-shadow:0 0 12px rgba(230,194,102,.26)}
+.prow:hover .bar.now{box-shadow:0 0 20px rgba(230,194,102,.45)}
+.nick{transition:.2s}
+.nick:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.detail{border-top:1px solid rgba(246,226,173,.28);
+  background-image:radial-gradient(120% 80% at 20% 0,rgba(246,226,173,.05),transparent 60%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='dg' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='9' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 .62 0 0 0 0 .56 0 0 0 0 .48 .06 0 0 0 0'/></filter><rect width='180' height='180' filter='url(%23dg)'/></svg>");
+  background-size:auto,180px 180px}
+#t3::after{content:'';position:absolute;left:-14%;right:-14%;top:14%;bottom:-6%;pointer-events:none;z-index:-1;
+  background:radial-gradient(58% 46% at 50% 76%,rgba(255,108,28,.2),rgba(180,58,20,.07) 46%,transparent 74%);
+  opacity:0;transition:opacity 1.6s ease}
+#t3.hot::after{opacity:1;animation:heat 5.4s ease-in-out infinite}
+@keyframes heat{0%,100%{opacity:.7}50%{opacity:1}}
+#t3 h2{transition:color 1.2s ease,text-shadow 1.2s ease}
+#t3.hot h2{color:#f6e2ad;text-shadow:0 0 30px rgba(255,116,30,.34),0 1px 0 rgba(0,0,0,.8)}
+.chron .d{transition:height 1s cubic-bezier(.2,.8,.2,1),box-shadow 1.4s ease,background 1.4s ease}
+#t3.hot .chron .d{box-shadow:0 0 9px rgba(255,120,30,.22)}
+#t3.hot .chron .d.f{background:linear-gradient(180deg,#ffd88a,#ff7a18 46%,#8e2f36);
+  box-shadow:0 0 20px rgba(255,120,30,.5)}
+#t3.hot .chron .d.l{box-shadow:0 0 24px rgba(255,186,96,.55)}
+.chronwrap{position:relative}
+.coals{position:absolute;left:0;right:0;bottom:0;width:100%;height:190px;pointer-events:none;
+  mix-blend-mode:screen}
+
+/* чествование лауреатов: мраморная табличка */
+.prizes{border-top:0}
+.prize{position:relative;border-bottom:0;margin-bottom:14px;padding:26px 26px 28px;
+  background:linear-gradient(176deg,rgba(42,34,28,.5),rgba(20,16,15,.36));
+  border-top:1px solid rgba(246,226,173,.2);
+  box-shadow:inset 0 -34px 60px rgba(0,0,0,.3),0 14px 34px rgba(0,0,0,.3);
+  transition:box-shadow 1s ease,border-color 1s ease}
+.prize.lit{border-top-color:rgba(246,226,173,.42);
+  box-shadow:inset 0 -34px 60px rgba(0,0,0,.3),0 18px 44px rgba(0,0,0,.42),0 0 60px rgba(230,194,102,.07)}
+.prize .w{position:relative;font-size:clamp(28px,4.4vw,37px);line-height:1.06;margin:9px 0 11px;
+  opacity:.32;transform:translateY(8px);
+  transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1),filter 1.3s ease}
+.prize.lit .w{opacity:1;transform:none;filter:drop-shadow(0 0 28px rgba(230,194,102,.4))}
+
+/* приписка: тихий свет */
+#t8::before{content:'';position:absolute;left:50%;top:-40px;width:min(560px,92%);height:560px;
+  transform:translateX(-50%);pointer-events:none;z-index:-1;
+  background:radial-gradient(circle at 50% 34%,rgba(246,226,173,.13),rgba(246,226,173,.04) 36%,transparent 66%);
+  animation:breathe 10s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.6}50%{opacity:1}}
+.post h2{text-shadow:0 0 34px rgba(246,226,173,.28),0 1px 0 rgba(0,0,0,.7)}
+.halo circle{animation:breathe 6.5s ease-in-out infinite}
+
+@media(max-width:900px){
+  .shaft{display:none}
+  #tex{opacity:.1}
+  section:not(.hero){padding-top:72px}
+  .coals{height:130px}
+  .lau{display:none}
+}
+/* ============== РИТУАЛ ОТКРЫТИЯ ЛИЧНОГО ДЕЛА ============== */
+.ovl{perspective:1400px}
+.fx{position:absolute;inset:0;overflow:visible;pointer-events:none;z-index:3}
+.fx i{position:absolute;display:block;opacity:0;will-change:transform,opacity}
+.detail{will-change:transform,opacity,filter;transform-origin:50% 100%}
+.detail>*:not(.fx){position:relative;z-index:1}
+
+@keyframes rim{0%{opacity:0}14%{opacity:1}100%{opacity:0}}
+@keyframes shock{0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}
+  8%{opacity:.95}100%{opacity:0;transform:translate(-50%,-50%) scale(3.4)}}
+@keyframes blast{0%{opacity:0;transform:scale(.4)}10%{opacity:1}100%{opacity:0;transform:scale(1.9)}}
+@keyframes run{0%{opacity:0;transform:translateX(-110%)}10%{opacity:1}100%{opacity:0;transform:translateX(110%)}}
+@keyframes hold{0%{opacity:0}22%{opacity:1}100%{opacity:.4}}
+
+/* ---- ТИТАНЫ: плита рушится, храм трясёт ---- */
+.rite-titan{animation:slam 1.05s cubic-bezier(.12,.9,.16,1) both}
+@keyframes slam{
+  0%{opacity:0;transform:translateY(-340px) scale(1.22);filter:blur(9px) brightness(1.5)}
+  26%{opacity:1}
+  38%{transform:translateY(0) scale(1);filter:blur(0) brightness(1.9)}
+  44%{transform:translateY(-38px) scale(.982);filter:brightness(1)}
+  56%{transform:translateY(0) scale(1.004)}
+  64%{transform:translateY(-13px)}72%{transform:translateY(0)}
+  79%{transform:translateY(-4px)}88%{transform:translateY(0)}100%{transform:none;filter:none}}
+.rite-titan .f{inset:-3px;background:linear-gradient(180deg,rgba(255,246,220,.9),rgba(246,226,173,.25));
+  animation:blast .5s ease-out .34s both;mix-blend-mode:screen}
+.rite-titan .r{left:50%;bottom:0;width:min(720px,100%);height:min(720px,100%);border-radius:50%;
+  border:3px solid rgba(246,226,173,.85);box-shadow:0 0 60px rgba(246,226,173,.5),inset 0 0 40px rgba(246,226,173,.3);
+  animation:shock 1.1s cubic-bezier(.1,.8,.2,1) .34s both}
+.rite-titan .d{left:-26%;right:-26%;bottom:-30px;height:190px;transform-origin:50% 100%;
+  background:radial-gradient(46% 100% at 14% 100%,rgba(224,208,176,.75),transparent 70%),
+    radial-gradient(46% 100% at 50% 100%,rgba(232,216,184,.6),transparent 68%),
+    radial-gradient(46% 100% at 86% 100%,rgba(224,208,176,.7),transparent 70%);
+  filter:blur(3px);animation:dust 1.5s cubic-bezier(.1,.7,.2,1) .34s both}
+@keyframes dust{0%{opacity:0;transform:scale(.34,.22)}12%{opacity:1}100%{opacity:0;transform:scale(2.3,2.5)}}
+.rite-titan .g{inset:0;box-shadow:inset 0 0 0 2px rgba(246,226,173,.95),0 0 90px rgba(230,194,102,.4);
+  animation:rim 1.15s ease-out .34s both}
+.rite-titan .k{left:0;right:0;bottom:0;height:100%;
+  background:radial-gradient(3px 3px at 8% 98%,rgba(255,240,200,.95),transparent),
+    radial-gradient(2px 2px at 26% 99%,rgba(246,226,173,.9),transparent),
+    radial-gradient(3px 3px at 44% 97%,rgba(255,246,220,.9),transparent),
+    radial-gradient(2px 2px at 62% 99%,rgba(246,226,173,.85),transparent),
+    radial-gradient(3px 3px at 80% 98%,rgba(255,240,200,.9),transparent),
+    radial-gradient(2px 2px at 94% 99%,rgba(246,226,173,.8),transparent);
+  animation:debris 1.4s cubic-bezier(.1,.75,.2,1) .34s both}
+@keyframes debris{0%{opacity:0;transform:translateY(0) scale(1)}
+  10%{opacity:1}100%{opacity:0;transform:translateY(-300px) scale(1.7)}}
+.ovl.quake{animation:quake .62s cubic-bezier(.2,.7,.3,1) .3s both}
+@keyframes quake{0%,100%{transform:none}
+  8%{transform:translate(11px,-8px) rotate(.5deg)}
+  20%{transform:translate(-13px,7px) rotate(-.55deg)}
+  33%{transform:translate(9px,6px) rotate(.4deg)}
+  47%{transform:translate(-7px,-5px) rotate(-.3deg)}
+  62%{transform:translate(5px,3px) rotate(.2deg)}
+  78%{transform:translate(-3px,-2px)}90%{transform:translate(1px,1px)}}
+.ovl.blaze::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(60% 50% at 50% 50%,rgba(246,226,173,.3),transparent 70%);
+  animation:blast .6s ease-out .32s both}
+
+/* ---- НАРОДНЫЙ ОГОНЬ: восходит из пламени ---- */
+.rite-flame{animation:fromfire .95s cubic-bezier(.15,.85,.2,1) both;
+  box-shadow:0 30px 90px rgba(0,0,0,.75),inset 0 -70px 110px rgba(255,110,30,.2)}
+@keyframes fromfire{0%{opacity:0;transform:translateY(120px) scale(.96);filter:blur(7px) brightness(1.7) saturate(1.5)}
+  30%{opacity:1}100%{opacity:1;transform:none;filter:none}}
+.rite-flame .g{left:-24%;right:-24%;bottom:-90px;height:420px;
+  background:radial-gradient(52% 62% at 50% 100%,rgba(255,142,44,.55),rgba(255,88,18,.2) 44%,transparent 74%);
+  filter:blur(8px);animation:hold 1.9s ease-out both}
+.rite-flame .f{left:-8%;right:-8%;bottom:-24px;height:250px;
+  background:radial-gradient(30% 68% at 26% 100%,rgba(255,176,72,.7),transparent 72%),
+    radial-gradient(34% 78% at 52% 100%,rgba(255,204,120,.75),transparent 74%),
+    radial-gradient(30% 66% at 78% 100%,rgba(255,168,64,.65),transparent 72%);
+  filter:blur(5px);mix-blend-mode:screen;animation:tongues 1.7s ease-out both}
+@keyframes tongues{0%{opacity:0;transform:scaleY(.2)}14%{opacity:1;transform:scaleY(1.1)}
+  50%{transform:scaleY(.86)}100%{opacity:0;transform:scaleY(.35)}}
+.rite-flame .k{left:0;right:0;bottom:0;height:100%;
+  background:radial-gradient(2.6px 2.6px at 12% 97%,rgba(255,214,150,.95),transparent),
+    radial-gradient(2px 2px at 29% 99%,rgba(255,176,88,.9),transparent),
+    radial-gradient(2.6px 2.6px at 47% 96%,rgba(255,224,168,.9),transparent),
+    radial-gradient(2px 2px at 64% 99%,rgba(255,176,88,.85),transparent),
+    radial-gradient(2.6px 2.6px at 81% 97%,rgba(255,214,150,.9),transparent),
+    radial-gradient(2px 2px at 93% 98%,rgba(255,166,76,.85),transparent);
+  animation:emberup 2.2s ease-out both}
+@keyframes emberup{0%{opacity:0;transform:translateY(0) scale(1)}
+  12%{opacity:1}100%{opacity:0;transform:translateY(-420px) scale(1.5)}}
+
+/* ---- МОЛЧАНИЕ: тьма отступает, ни одной вспышки ---- */
+.rite-silence{animation:hush 1.7s cubic-bezier(.3,.7,.3,1) both}
+@keyframes hush{0%{opacity:0;transform:scale(.975);filter:blur(14px) brightness(.2)}
+  100%{opacity:1;transform:none;filter:none}}
+.rite-silence .v{inset:-40px;background:radial-gradient(60% 60% at 50% 50%,rgba(6,3,4,.6),#060304 72%);
+  animation:unveil 1.9s cubic-bezier(.3,.7,.3,1) both}
+@keyframes unveil{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+.rite-silence h3{animation:late 2.4s ease-out both}
+@keyframes late{0%,42%{opacity:0;letter-spacing:.3em}100%{opacity:1;letter-spacing:normal}}
+
+/* ---- ЧИСТАЯ ЛИНИЯ: вычерчивается резцом ---- */
+.rite-line{animation:carve .95s cubic-bezier(.16,.9,.16,1) both}
+@keyframes carve{0%{opacity:0;-webkit-clip-path:inset(0 100% 0 0);clip-path:inset(0 100% 0 0)}
+  8%{opacity:1}100%{opacity:1;-webkit-clip-path:inset(0 0 0 0);clip-path:inset(0 0 0 0)}}
+.rite-line .l{left:0;top:0;width:5px;height:100%;
+  background:linear-gradient(180deg,transparent,#fff6da 20%,#f6e2ad 80%,transparent);
+  box-shadow:0 0 26px rgba(246,226,173,.95),0 0 60px rgba(230,194,102,.6);
+  animation:chisel .95s cubic-bezier(.16,.9,.16,1) both}
+@keyframes chisel{0%{opacity:0;transform:translateX(0)}8%{opacity:1}
+  92%{opacity:1;transform:translateX(calc(700px - 5px))}100%{opacity:0;transform:translateX(700px)}}
+.rite-line .k{left:0;top:0;width:100%;height:100%;
+  background:radial-gradient(2px 2px at 0 30%,rgba(255,246,220,.9),transparent),
+    radial-gradient(2px 2px at 0 62%,rgba(246,226,173,.85),transparent);
+  animation:grit 1.05s ease-out both}
+@keyframes grit{0%{opacity:0;transform:translate(0,0)}12%{opacity:.9}
+  100%{opacity:0;transform:translate(640px,26px)}}
+
+/* ---- ОРАКУЛ: дым расходится, свет из-под плиты ---- */
+.rite-oracle{animation:riseup 1.3s cubic-bezier(.2,.85,.2,1) both}
+@keyframes riseup{0%{opacity:0;transform:translateY(54px) scale(.98);filter:blur(10px)}
+  100%{opacity:1;transform:none;filter:none}}
+.rite-oracle .s{left:-30%;right:-30%;top:-30%;height:170%;
+  background:radial-gradient(38% 30% at 22% 62%,rgba(214,204,186,.4),transparent 68%),
+    radial-gradient(34% 26% at 74% 34%,rgba(198,182,162,.36),transparent 68%),
+    radial-gradient(30% 24% at 48% 82%,rgba(206,194,174,.3),transparent 70%);
+  filter:blur(10px);animation:smokeout 2.6s cubic-bezier(.25,.7,.25,1) both}
+@keyframes smokeout{0%{opacity:0;transform:scale(.6) rotate(-6deg)}
+  18%{opacity:1}100%{opacity:0;transform:scale(1.5) rotate(8deg)}}
+.rite-oracle .g{left:-14%;right:-14%;bottom:-60px;height:300px;
+  background:radial-gradient(52% 66% at 50% 100%,rgba(246,226,173,.34),transparent 72%);
+  filter:blur(6px);animation:hold 2.1s ease-out both}
+
+/* ---- ХРОНОМЕТР / ОТЦОВСТВО: нимб ---- */
+.rite-chrono{animation:calm 1.35s cubic-bezier(.25,.8,.25,1) both}
+@keyframes calm{0%{opacity:0;transform:translateY(26px) scale(.99);filter:blur(6px)}
+  100%{opacity:1;transform:none;filter:none}}
+.rite-chrono .g{left:50%;top:-190px;width:760px;height:520px;transform:translateX(-50%);
+  background:radial-gradient(circle at 50% 62%,rgba(246,226,173,.34),rgba(246,226,173,.08) 42%,transparent 68%);
+  filter:blur(4px);animation:hold 2.6s ease-out both}
+.rite-chrono .r{left:50%;top:50%;width:min(560px,100%);height:min(560px,100%);border-radius:50%;
+  border:1px solid rgba(246,226,173,.5);animation:shock 2.2s ease-out both}
+
+/* ---- ЧЕСТНОЕ ОТСТУПЛЕНИЕ ---- */
+.rite-retreat{animation:stepback 1.25s cubic-bezier(.2,.85,.25,1) both}
+@keyframes stepback{0%{opacity:0;transform:translateY(96px) scale(1.05);filter:blur(8px)}
+  46%{opacity:1;transform:translateY(-26px) scale(1);filter:none}
+  70%{transform:translateY(10px)}100%{transform:none}}
+
+/* ---- НОЧНАЯ ЛАМПА / ЛУННАЯ СМЕНА ---- */
+.rite-night{animation:calm 1.25s cubic-bezier(.25,.8,.25,1) both;
+  box-shadow:0 30px 90px rgba(0,0,0,.75),inset 0 0 120px rgba(150,182,214,.09)}
+.rite-night .g{left:-40%;top:-60%;width:86%;height:220%;
+  background:linear-gradient(100deg,rgba(198,218,242,.3),rgba(198,218,242,.05) 46%,transparent 68%);
+  filter:blur(10px);animation:moonsweep 2.3s cubic-bezier(.25,.75,.25,1) both}
+@keyframes moonsweep{0%{opacity:0;transform:translateX(-30%)}18%{opacity:1}
+  100%{opacity:.25;transform:translateX(96%)}}
+
+/* ---- АЛМАЗНАЯ ОГРАНКА ---- */
+.rite-facet{animation:facetin .8s cubic-bezier(.16,.9,.2,1) both}
+@keyframes facetin{0%{opacity:0;transform:scale(.9) rotate(-1.5deg);filter:blur(8px) brightness(1.6)}
+  100%{opacity:1;transform:none;filter:none}}
+.rite-facet .k{left:-70%;top:-60%;width:70%;height:220%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),rgba(198,232,255,.3) 60%,transparent);
+  filter:blur(2px);mix-blend-mode:screen;animation:facetsweep 1.05s cubic-bezier(.2,.8,.2,1) both}
+@keyframes facetsweep{0%{opacity:0;transform:rotate(20deg) translateX(-60%)}
+  12%{opacity:1}100%{opacity:0;transform:rotate(20deg) translateX(400%)}}
+.rite-facet .g{inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);animation:rim 1s ease-out both}
+
+/* ---- ВОДНОЕ КРЕЩЕНИЕ ---- */
+.rite-water{animation:afloat 1.3s cubic-bezier(.2,.85,.2,1) both}
+@keyframes afloat{0%{opacity:0;transform:translateY(130px) scale(.97);filter:blur(9px) hue-rotate(-12deg)}
+  34%{opacity:1}62%{transform:translateY(-18px);filter:none}
+  82%{transform:translateY(6px)}100%{transform:none}}
+.rite-water .l{left:-10%;bottom:0;width:120%;height:4px;
+  background:linear-gradient(90deg,transparent,rgba(186,224,238,.95),transparent);
+  box-shadow:0 0 26px rgba(160,212,232,.8);animation:run 1.5s ease-out both}
+.rite-water .r{left:50%;bottom:0;width:min(600px,110%);height:min(300px,60%);border-radius:50%;
+  border:2px solid rgba(180,220,236,.5);animation:shock 1.6s ease-out both}
+
+/* ---- ЗЛОЙ ЯЗЫК ---- */
+.rite-tongue{animation:snark .82s cubic-bezier(.14,.9,.2,1) both}
+@keyframes snark{0%{opacity:0;transform:rotate(-4deg) translate(-90px,42px) scale(1.04);filter:blur(6px)}
+  42%{opacity:1;transform:rotate(1.6deg) translate(0,0) scale(1);filter:none}
+  62%{transform:rotate(-.8deg)}80%{transform:rotate(.35deg)}100%{transform:none}}
+.rite-tongue .g{inset:0;box-shadow:inset 0 0 0 2px rgba(224,97,106,.8),0 0 70px rgba(224,97,106,.28);
+  animation:rim 1.1s ease-out both}
+
+/* ---- ЛУЧНИК ---- */
+.rite-arrow{animation:shot .78s cubic-bezier(.1,.92,.16,1) both}
+@keyframes shot{0%{opacity:0;transform:translate(560px,-260px) scale(1.06) rotate(3deg);filter:blur(12px)}
+  40%{opacity:1}56%{transform:translate(-16px,8px) rotate(-.7deg);filter:none}
+  74%{transform:translate(6px,-3px)}100%{transform:none}}
+.rite-arrow .l{right:-40%;top:16%;width:180%;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(246,226,173,.95),transparent);
+  box-shadow:0 0 22px rgba(246,226,173,.8);animation:whoosh .66s cubic-bezier(.1,.9,.2,1) both}
+@keyframes whoosh{0%{opacity:0;transform:translateX(50%) rotate(-14deg)}
+  14%{opacity:1}100%{opacity:0;transform:translateX(-160%) rotate(-14deg)}}
+.rite-arrow .f{inset:0;background:radial-gradient(30% 40% at 6% 22%,rgba(255,246,220,.6),transparent 70%);
+  animation:blast .5s ease-out .42s both}
+
+/* ---- СТАЛЬНОЙ ЗУБ: раскол ---- */
+.rite-fracture{animation:crack .72s cubic-bezier(.1,.9,.2,1) both}
+@keyframes crack{0%{opacity:0;transform:scale(1.05);filter:blur(10px) brightness(1.5)}
+  30%{opacity:1;transform:scale(1);filter:none}
+  40%{transform:translate(9px,-4px)}52%{transform:translate(-7px,3px)}
+  66%{transform:translate(4px,2px)}80%{transform:translate(-2px,-1px)}100%{transform:none}}
+.rite-fracture .k{inset:-2px;
+  background:linear-gradient(102deg,transparent 42%,rgba(226,238,250,.75) 49%,rgba(226,238,250,.75) 51%,transparent 58%);
+  mix-blend-mode:screen;animation:rim .8s ease-out both}
+.rite-fracture .r{left:50%;top:50%;width:min(520px,100%);height:min(520px,100%);border-radius:50%;
+  border:2px solid rgba(210,226,240,.55);animation:shock .85s ease-out both}
+
+/* ---- ЯВКА В ФИНАЛ: точная остановка ---- */
+.rite-return{animation:exact .72s cubic-bezier(.14,.96,.2,1) both}
+@keyframes exact{0%{opacity:0;transform:translateY(-190px) scale(1.03);filter:blur(7px)}
+  62%{opacity:1;transform:translateY(0) scale(1);filter:none}
+  74%{transform:translateY(-6px)}100%{transform:none}}
+.rite-return .l{left:0;top:0;width:100%;height:2px;background:rgba(246,226,173,.9);
+  box-shadow:0 0 24px rgba(246,226,173,.7);animation:rim .95s ease-out .3s both}
+.rite-return .d{left:-10%;right:-10%;bottom:-14px;height:80px;filter:blur(3px);
+  background:radial-gradient(50% 100% at 50% 100%,rgba(224,208,176,.5),transparent 70%);
+  animation:dust 1s ease-out .3s both}
+
+/* ---- ТРИ ЯВЛЕНИЯ ---- */
+.rite-thrice{animation:thrice 1.15s steps(1,end) both}
+@keyframes thrice{0%,7%{opacity:0;transform:translateY(24px) scale(.98)}
+  8%,15%{opacity:1;transform:none}16%,23%{opacity:0;transform:translateY(14px) scale(.99)}
+  24%,37%{opacity:1;transform:none}38%,45%{opacity:0;transform:translateY(8px)}
+  46%,100%{opacity:1;transform:none}}
+.rite-thrice .g{inset:0;box-shadow:inset 0 0 0 2px rgba(246,226,173,.85),0 0 60px rgba(230,194,102,.3);
+  animation:three 1.5s steps(1,end) both}
+@keyframes three{0%,7%{opacity:0}8%,15%{opacity:1}16%,23%{opacity:0}24%,37%{opacity:1}
+  38%,45%{opacity:0}46%,62%{opacity:1}63%,100%{opacity:0}}
+
+/* ---- НЕЙРОСЕТЬ: сбой ---- */
+.rite-glitch{animation:glitch .78s steps(1,end) both}
+@keyframes glitch{
+  0%{opacity:0;transform:translate(-34px,10px) scale(1.03) skewX(9deg);filter:blur(6px)}
+  10%{opacity:1;transform:translate(26px,-8px) skewX(-7deg)}
+  20%{transform:translate(-18px,6px) skewX(5deg)}
+  30%{opacity:.35;transform:translate(14px,-4px) skewX(-4deg)}
+  42%{opacity:1;transform:translate(-9px,3px) skewX(2.5deg)}
+  56%{transform:translate(6px,-2px) skewX(-1.5deg)}
+  70%{transform:translate(-3px,1px)}100%{opacity:1;transform:none;filter:none}}
+.rite-glitch .k{inset:0;box-shadow:inset 5px 0 0 rgba(224,97,106,.7),inset -5px 0 0 rgba(110,206,230,.6);
+  animation:rgbsplit .82s steps(1,end) both}
+@keyframes rgbsplit{0%,10%{opacity:1;transform:translateX(-7px)}20%{opacity:1;transform:translateX(6px)}
+  34%{transform:translateX(-4px)}52%{transform:translateX(3px)}70%{opacity:.6}100%{opacity:0}}
+.rite-glitch .l{left:0;top:0;width:100%;height:100%;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 4px);
+  animation:scan .9s ease-out both}
+@keyframes scan{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+
+/* ---- ИНЖЕНЕРНАЯ ДОБЛЕСТЬ: разметка ---- */
+.rite-blueprint{animation:draft .85s cubic-bezier(.2,.85,.2,1) both}
+@keyframes draft{0%{opacity:0;transform:scale(.94);filter:blur(8px)}
+  100%{opacity:1;transform:none;filter:none}}
+.rite-blueprint .l{inset:-20px;width:auto;height:auto;
+  background-image:linear-gradient(90deg,rgba(246,226,173,.65) 0 1px,transparent 1px),
+    linear-gradient(0deg,rgba(246,226,173,.5) 0 1px,transparent 1px);
+  background-size:44px 44px;animation:gridin 1.5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes gridin{0%{opacity:0;transform:scale(1.5)}18%{opacity:.85}100%{opacity:0;transform:scale(1)}}
+.rite-blueprint .g{inset:0;box-shadow:inset 0 0 0 1px rgba(246,226,173,.6);animation:rim 1.2s ease-out both}
+
+/* ---- МЕЛКАЯ НАРЕЗКА: подаётся ломтями ---- */
+.rite-slice{animation:slicein .92s steps(6,end) both}
+@keyframes slicein{0%{opacity:0;transform:translateY(30px) scale(.98)}100%{opacity:1;transform:none}}
+.rite-slice .l{left:-4%;top:0;width:108%;height:3px;
+  background:linear-gradient(90deg,transparent,rgba(255,246,220,.95),transparent);
+  box-shadow:0 0 22px rgba(246,226,173,.7);animation:knife .95s steps(6,end) both}
+@keyframes knife{0%{opacity:0;transform:translateY(0)}10%{opacity:1}
+  100%{opacity:0;transform:translateY(520px)}}
+
+/* ---- СЛУЧАЙНЫЙ ПОДХОД: вышло с осечки ---- */
+.rite-chance{animation:fluke 1.05s steps(1,end) both}
+@keyframes fluke{0%{opacity:0;transform:translateY(34px) scale(.98);filter:blur(8px)}
+  9%{opacity:.5;filter:blur(3px)}14%{opacity:.05}
+  22%{opacity:.7}27%{opacity:.1}
+  38%{opacity:1;transform:translateY(0) scale(1);filter:none}
+  44%{opacity:.35}52%{opacity:1}100%{opacity:1;transform:none}}
+
+/* ---- ТРИДЦАТЬ ДНЕЙ: благородная подсветка ---- */
+.rite-noble{animation:noblein .85s cubic-bezier(.18,.88,.2,1) both;
+  box-shadow:0 30px 90px rgba(0,0,0,.75),0 0 100px rgba(230,194,102,.16)}
+@keyframes noblein{0%{opacity:0;transform:translateY(44px) scale(.985);filter:blur(7px)}
+  100%{opacity:1;transform:none;filter:none}}
+.rite-noble .l{left:0;top:0;width:100%;height:3px;
+  background:linear-gradient(90deg,transparent,#fff6da,#f6e2ad,transparent);
+  box-shadow:0 0 24px rgba(246,226,173,.9);animation:run 1.5s cubic-bezier(.2,.8,.2,1) .1s both}
+.rite-noble .g{inset:0;box-shadow:inset 0 0 0 2px rgba(246,226,173,.7),0 0 80px rgba(230,194,102,.3);
+  animation:rim 1.7s ease-out both}
+.rite-noble .r{left:50%;top:50%;width:min(640px,100%);height:min(640px,100%);border-radius:50%;
+  border:1px solid rgba(246,226,173,.45);animation:shock 1.9s ease-out both}
+
+/* ---- ПЕРВАЯ КРОВЬ: пепел ---- */
+.rite-ash{animation:ashin .9s cubic-bezier(.2,.85,.2,1) both}
+@keyframes ashin{0%{opacity:0;transform:translateY(-58px) scale(1.02);filter:blur(8px) grayscale(.6)}
+  100%{opacity:1;transform:none;filter:none}}
+.rite-ash .d{left:0;right:0;top:-60px;height:130%;
+  background:radial-gradient(2.4px 2.4px at 14% 4%,rgba(212,204,192,.8),transparent),
+    radial-gradient(2px 2px at 33% 0,rgba(196,188,176,.7),transparent),
+    radial-gradient(2.4px 2.4px at 52% 6%,rgba(212,204,192,.7),transparent),
+    radial-gradient(2px 2px at 71% 2%,rgba(190,182,170,.65),transparent),
+    radial-gradient(2.4px 2.4px at 88% 5%,rgba(206,198,186,.7),transparent);
+  animation:ashfall 3.1s linear both}
+@keyframes ashfall{0%{opacity:0;transform:translateY(-40px)}12%{opacity:.9}
+  100%{opacity:0;transform:translateY(560px)}}
+
+/* ---- КАМЕНЬ: базовый вход ---- */
+.rite-stone{animation:stonein .72s cubic-bezier(.14,.92,.18,1) both}
+@keyframes stonein{0%{opacity:0;transform:translateY(-150px) scale(1.04);filter:blur(7px)}
+  58%{opacity:1;transform:translateY(0) scale(1);filter:none}
+  72%{transform:translateY(-9px)}86%{transform:translateY(0)}100%{transform:none}}
+.rite-stone .d{left:-14%;right:-14%;bottom:-16px;height:96px;filter:blur(3px);
+  background:radial-gradient(50% 100% at 50% 100%,rgba(216,202,176,.45),transparent 72%);
+  animation:dust 1.1s ease-out .26s both}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important}
+  .shaft{display:none}
+}
 </style>
 </head>
 <body>
 
 <svg style="position:absolute;width:0;height:0" aria-hidden="true">
+ <defs>
+  <linearGradient id="m-bevel" x1="0" y1="0" x2=".45" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".34"/>
+    <stop offset=".32" stop-color="#fff" stop-opacity=".07"/>
+    <stop offset=".6" stop-color="#000" stop-opacity=".08"/>
+    <stop offset="1" stop-color="#000" stop-opacity=".36"/></linearGradient>
+  <linearGradient id="m-spec" x1="0" y1="0" x2="1" y2="1">
+    <stop offset=".18" stop-color="#fff" stop-opacity="0"/>
+    <stop offset=".31" stop-color="#fff" stop-opacity=".42"/>
+    <stop offset=".43" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="f-engrave" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy=".6" stdDeviation=".3" flood-color="#000" flood-opacity=".55"/></filter>
+ </defs>
  <symbol id="i-shield" viewBox="0 0 24 24">
-   <path d="M12 2.2 3.6 5.4v6.1c0 5.2 3.5 9 8.4 10.3 4.9-1.3 8.4-5.1 8.4-10.3V5.4z"
-     fill="currentColor" opacity=".2"/>
-   <path d="M12 2.2 3.6 5.4v6.1c0 5.2 3.5 9 8.4 10.3 4.9-1.3 8.4-5.1 8.4-10.3V5.4z"
-     fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+   <path d="M12 2.2 3.6 5.4v6.1c0 5.2 3.5 9 8.4 10.3 4.9-1.3 8.4-5.1 8.4-10.3V5.4z" fill="currentColor"/>
+   <path d="M12 2.2 3.6 5.4v6.1c0 5.2 3.5 9 8.4 10.3 4.9-1.3 8.4-5.1 8.4-10.3V5.4z" fill="url(#m-bevel)"/>
+   <path d="M12 2.2 3.6 5.4v6.1c0 5.2 3.5 9 8.4 10.3 4.9-1.3 8.4-5.1 8.4-10.3V5.4z" fill="url(#m-spec)"/>
+   <path d="M12 2.2 3.6 5.4v6.1c0 5.2 3.5 9 8.4 10.3 4.9-1.3 8.4-5.1 8.4-10.3V5.4z" fill="none"
+     stroke="rgba(255,255,255,.44)" stroke-width=".9"/>
+   <path d="M12 6.6v10.8" fill="none" stroke="rgba(0,0,0,.3)" stroke-width=".8"/>
+   <circle cx="9.1" cy="7.3" r=".9" fill="#fff" opacity=".42"/></symbol>
  <symbol id="i-wreath" viewBox="0 0 24 24">
-   <path d="M8.4 20C4.6 18 2.8 13.4 4.4 8.6 5.4 5.6 7.6 3.4 10 2.4" fill="none"
-     stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-   <path d="M15.6 20c3.8-2 5.6-6.6 4-11.4-1-3-3.2-5.2-5.6-6.2" fill="none"
-     stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-   <circle cx="12" cy="12.5" r="2.4" fill="currentColor"/></symbol>
+   <g fill="currentColor">
+     <ellipse cx="8.2" cy="19" rx="1.15" ry="2.5" transform="rotate(34 8.2 19)"/>
+     <ellipse cx="6.1" cy="15.6" rx="1.15" ry="2.6" transform="rotate(22 6.1 15.6)"/>
+     <ellipse cx="5" cy="12" rx="1.15" ry="2.6" transform="rotate(10 5 12)"/>
+     <ellipse cx="5.2" cy="8.3" rx="1.1" ry="2.4" transform="rotate(-6 5.2 8.3)"/>
+     <ellipse cx="6.5" cy="5" rx="1.05" ry="2.2" transform="rotate(-20 6.5 5)"/>
+     <ellipse cx="15.8" cy="19" rx="1.15" ry="2.5" transform="rotate(-34 15.8 19)"/>
+     <ellipse cx="17.9" cy="15.6" rx="1.15" ry="2.6" transform="rotate(-22 17.9 15.6)"/>
+     <ellipse cx="19" cy="12" rx="1.15" ry="2.6" transform="rotate(-10 19 12)"/>
+     <ellipse cx="18.8" cy="8.3" rx="1.1" ry="2.4" transform="rotate(6 18.8 8.3)"/>
+     <ellipse cx="17.5" cy="5" rx="1.05" ry="2.2" transform="rotate(20 17.5 5)"/></g>
+   <path d="M9.4 21.2C6 19 4.2 15.4 4.7 10.6 5 7.5 6.3 5 8 3.3" fill="none"
+     stroke="currentColor" stroke-width=".85" opacity=".7"/>
+   <path d="M14.6 21.2c3.4-2.2 5.2-5.8 4.7-10.6-.3-3.1-1.6-5.6-3.3-7.3" fill="none"
+     stroke="currentColor" stroke-width=".85" opacity=".7"/>
+   <circle cx="12" cy="13.4" r="2.7" fill="currentColor"/>
+   <circle cx="12" cy="13.4" r="2.7" fill="url(#m-bevel)"/>
+   <circle cx="12" cy="13.4" r="2.7" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".6"/>
+   <circle cx="11.1" cy="12.5" r=".75" fill="#fff" opacity=".6"/></symbol>
  <symbol id="i-dbl" viewBox="0 0 24 24">
-   <path d="M5 13.5 12 7l7 6.5M5 19l7-6.5 7 6.5" fill="none" stroke="currentColor"
-     stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+   <path d="M5 13.2 12 6.9l7 6.3M5 18.5l7-6.3 7 6.3" fill="none" stroke="currentColor"
+     stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M5 13.2 12 6.9l7 6.3M5 18.5l7-6.3 7 6.3" fill="none" stroke="url(#m-bevel)"
+     stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M5 12.4 12 6.1l7 6.3M5 17.7l7-6.3 7 6.3" fill="none" stroke="rgba(255,255,255,.4)"
+     stroke-width=".85" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M5 14.2 12 7.9l7 6.3M5 19.5l7-6.3 7 6.3" fill="none" stroke="rgba(0,0,0,.38)"
+     stroke-width=".85" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-star" viewBox="0 0 24 24">
-   <path d="M12 2.4 14.7 9h6.9l-5.6 4.2 2.1 6.8-6.1-4.1-6.1 4.1 2.1-6.8L2.4 9h6.9z"
-     fill="currentColor" opacity=".25"/>
-   <path d="M12 2.4 14.7 9h6.9l-5.6 4.2 2.1 6.8-6.1-4.1-6.1 4.1 2.1-6.8L2.4 9h6.9z"
-     fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+   <path d="M12 2.4 14.7 9h6.9l-5.6 4.2 2.1 6.8-6.1-4.1-6.1 4.1 2.1-6.8L2.4 9h6.9z" fill="currentColor"/>
+   <path d="M12 2.4 14.7 9h6.9l-5.6 4.2 2.1 6.8-6.1-4.1-6.1 4.1 2.1-6.8L2.4 9h6.9z" fill="url(#m-bevel)"/>
+   <path d="M12 2.4 14.7 9h6.9l-5.6 4.2 2.1 6.8-6.1-4.1-6.1 4.1 2.1-6.8L2.4 9h6.9z" fill="none"
+     stroke="rgba(255,255,255,.44)" stroke-width=".8"/>
+   <path d="M12 8.2 13.4 11.5l3.4.2-2.7 2.1 1 3.3-3.1-2-3.1 2 1-3.3-2.7-2.1 3.4-.2z"
+     fill="rgba(0,0,0,.3)"/>
+   <path d="M12 8.2 13.4 11.5l3.4.2-2.7 2.1 1 3.3-3.1-2-3.1 2 1-3.3-2.7-2.1 3.4-.2z"
+     fill="url(#m-spec)"/>
+   <circle cx="10.2" cy="8.2" r=".85" fill="#fff" opacity=".55"/></symbol>
  <symbol id="i-diam" viewBox="0 0 24 24">
-   <path d="M12 2.6 21.4 12 12 21.4 2.6 12z" fill="currentColor" opacity=".16"/>
-   <path d="M12 2.6 21.4 12 12 21.4 2.6 12z" fill="none" stroke="currentColor" stroke-width="1.6"/>
-   <circle cx="12" cy="12" r="1.9" fill="currentColor"/></symbol>
+   <path d="M12 2.6 21.4 12 12 21.4 2.6 12z" fill="currentColor"/>
+   <path d="M12 2.6 21.4 12 12 21.4 2.6 12z" fill="url(#m-bevel)"/>
+   <path d="M12 2.6 7 12l5 9.4L17 12z" fill="rgba(255,255,255,.13)"/>
+   <path d="M12 2.6V21.4M2.6 12h18.8" fill="none" stroke="rgba(0,0,0,.3)" stroke-width=".7"/>
+   <path d="M12 2.6 21.4 12 12 21.4 2.6 12z" fill="none" stroke="rgba(255,255,255,.46)" stroke-width=".9"/>
+   <path d="M12 8.8 15.2 12 12 15.2 8.8 12z" fill="rgba(0,0,0,.28)"/>
+   <circle cx="9.6" cy="8.2" r=".8" fill="#fff" opacity=".55"/></symbol>
 </svg>
+
+<div id="tex" aria-hidden="true"></div>
+<div id="tex2" aria-hidden="true"></div>
+<div class="shaft" aria-hidden="true"></div>
 
 <nav>
   <div class="brand">Спорт&nbsp;35±</div>
@@ -313,6 +789,7 @@ footer{padding:48px 0 80px;text-align:center;color:var(--dim);font-family:var(--
     <div><div class="v">390</div><div class="k">видеопротокола</div></div>
     <div><div class="v">1 706</div><div class="k">тонн отжато от пола</div></div>
   </div>
+  <canvas class="embers" id="embers" aria-hidden="true"></canvas>
 </section></div>
 
 <div class="wrap"><section class="reveal">
@@ -355,7 +832,8 @@ footer{padding:48px 0 80px;text-align:center;color:var(--dim);font-family:var(--
   </div>
   <p>Двадцать второго июля вышло 1 713 — больше, чем в любой другой день. Двадцать шестого
   и двадцать седьмого объём падает вчетверо: разгрузка перед смотром.</p>
-  <div class="chron" id="chron"></div>
+  <div class="chronwrap"><div class="chron" id="chron"></div>
+  <canvas class="coals" id="coals" aria-hidden="true"></canvas></div>
   <div class="axis"><span>29 июня</span><span>13 июля</span><span>28 июля</span></div>
   <p style="margin-top:26px">Итог жаровни сформулировал Владимир Шабалкин, на третий день:</p>
   <div class="q">Учти, пожалуйста, противоречивость человеческой натуры.
@@ -443,7 +921,7 @@ footer{padding:48px 0 80px;text-align:center;color:var(--dim);font-family:var(--
 <div class="ovl" id="ovl"><div class="detail" id="detail"></div></div>
 
 <script>
-const D={"days": ["29.06", "30.06", "01.07", "02.07", "03.07", "04.07", "05.07", "06.07", "07.07", "08.07", "09.07", "10.07", "11.07", "12.07", "13.07", "14.07", "15.07", "16.07", "17.07", "18.07", "19.07", "20.07", "21.07", "22.07", "23.07", "24.07", "25.07", "26.07", "27.07", "28.07"], "people": [{"name": "Вадим Влахко", "epithet": "ЧЕЛОВЕК-ДВИГАТЕЛЬ", "rank": "I", "myth": "Тринадцать процентов всего побоища — один человек. Отжимался на яхте, в отпуске, после жима лёжа и на двойном эспрессо. Когда чат объявил его мутантом, он попытался объясниться: дело в широкой груди и в том, что он вообще ничего особенного не делает. Объяснение выслушали и постановили считать его мутантом дальше.", "quotes": ["Спешу навстречу боли", "Я сам не рад, у меня трясутся даже оба уха", "Я, скорее, не король. Я скорее, мазохист"], "tag": "рекорд 280 за сутки", "mark": "227 тонн, отжатых от груди. Полтора синих кита или восемь с половиной Т-34.", "ord": ["zol", "d30", "x2", "gerakl"], "total": 4363, "d": 30, "streak": 30, "rec": 280, "test": 40, "final": 89, "vals": [60, 66, 84, 91, 98, 105, 108, 112, 116, 132, 138, 141, 144, 147, 150, 153, 156, 180, 183, 186, 172, 189, 192, 217, 240, 255, 280, 113, 66, 89], "tons": 227, "gain": 123}, {"name": "Никита Фёдоров", "epithet": "ВЗЯВШИЙ СОТНЮ", "rank": "II", "myth": "Единственный, кто в финале перешагнул сотню. Продержался в статусе героя примерно четыре минуты — ровно до того, как сам приписал: «104 (или 103), но со встряхиванием рук и мини-читами». Чат отреагировал предложением переделать с полным опусканием.", "quotes": ["Вот твои 6×14, бессердечное чудовище", "Сквозь мучения к новым мучениям", "104 (или 103), но со встряхиванием рук и мини-читами"], "tag": "в финале взял 104", "mark": "1 445 метров суммарного подъёма — семь Останкинских башен друг на друге.", "ord": ["plat", "d30", "x2", "sotnya", "ruki"], "total": 3210, "d": 30, "streak": 30, "rec": 187, "test": 42, "final": 104, "vals": [66, 69, 72, 75, 78, 81, 84, 87, 90, 93, 96, 99, 102, 105, 108, 111, 111, 187, 120, 123, 126, 129, 132, 140, 160, 162, 180, 76, 44, 104], "tons": 167, "gain": 148}, {"name": "Саня Лихачёв", "epithet": "СЧИТАВШИЙ СОТНЮ ЦЕНТНЕРОМ", "rank": "III", "myth": "Тридцать два таймлапса — рекорд отчётности. Отжимался в собственный день рождения, отлучившись от гостей, и вернулся к столу как ни в чём не бывало. В финале остановился сам, по причине, которую до него никто не формулировал: дальше было бы уже не качественно.", "quotes": ["Pain is inevitable. Suffering is optional", "Ты первый подход сделал за 0,3 секунды, судя по таймеру. Вот это скорость!", "Можно было больше попробовать, но уже не качественно было"], "tag": "32 видеопротокола", "mark": "129 огней от чата — больше, чем у кого-либо. Народное голосование, которого никто не объявлял.", "ord": ["stal", "d30", "x2", "ogon", "lenty"], "total": 2432, "d": 30, "streak": 30, "rec": 180, "test": 30, "final": 72, "vals": [48, 50, 54, 57, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84, 87, 90, 96, 100, 105, 90, 111, 120, 135, 180, 64, 37, 72], "tons": 126, "gain": 140}, {"name": "Серёга Пономарёв", "epithet": "НАЗЫВАВШИЙ ТРЕНЕРА САДЮГОЙ", "rank": "IV", "myth": "За сутки до финала торжественно сообщил, что следующий челлендж пройдёт без него: завтра операция на пупочную грыжу, «вот до чего доводят челленджи». Чат успел посочувствовать. Следующей строкой шло: «П.с. Нет)».", "quotes": ["На свои 78, садист", "Э, ненатуральный интеллект, сколько сегодня?", "Вот до чего доводят челленджи… П.с. Нет)"], "tag": "рекорд 150 за сутки", "mark": "Тридцать арифметических выражений в подписях. Ни одной ошибки в сложении.", "ord": ["stal", "d30", "x2", "arifm", "trev"], "total": 2399, "d": 30, "streak": 30, "rec": 150, "test": 30, "final": 70, "vals": [48, 52, 54, 56, 60, 62, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94, 96, 98, 143, 104, 117, 150, 56, 33, 70], "tons": 125, "gain": 133}, {"name": "А", "epithet": "БЕЗЫМЯННЫЙ", "rank": "V", "myth": "Пятое место занимает человек, которого система учёта запомнила одной буквой. Двадцать дней цифр без единого комментария. За весь челлендж он произнёс одну фразу не-цифрами — и та была адресована другому участнику. Ушёл так же молча, как пришёл. Буква осталась.", "quotes": ["8×22=176 отжимания / 2×20=40 выпады / 20/30", "На рекорд идёшь?))", "7×22=154 / 1 мин. планка / 1 мин. стульчик"], "tag": "рекорд 176 за сутки", "mark": "118 отжиманий в сутки в среднем и ноль слов за месяц. Соотношение не вычисляется.", "ord": ["stal", "molch"], "total": 2366, "d": 20, "streak": 3, "rec": 176, "test": 45, "final": null, "vals": [null, 78, 82, 86, 90, 94, 98, 102, 106, 112, 116, 120, 124, 128, 132, 136, 140, null, 144, null, null, null, 148, 154, 176, null, null, null, null, null], "tons": 123, "gain": null}, {"name": "Max Rodionov", "epithet": "НЕ ВЛЕЗАВШИЙ В КАДР", "rank": "VI", "myth": "Дважды написал «лень 2» вместо «день 2», и оба раза это было точнее задуманного. На финишной прямой обвалился со 130 до 34, а в последний день собрался и выдал ровно столько же, сколько в первый: шестьдесят. Идеальный круг.", "quotes": ["Болит уже всё, на что я подписался", "13×9 + секретные задания на девятой передаче", "Чёт походу после 12 по Мск бот спать уходит)"], "tag": "рекорд 130 за сутки", "mark": "Двадцать отчётов после полуночи — абсолютный рекорд ночной смены.", "ord": ["stal", "luna"], "total": 2216, "d": 27, "streak": 8, "rec": 130, "test": 40, "final": 60, "vals": [60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82, null, 86, null, 88, 90, 92, 94, 96, 100, null, 102, 105, 112, 117, 130, 58, 34, 60], "tons": 115, "gain": 50}, {"name": "Marsel", "epithet": "ИДЕАЛЬНАЯ ПРЯМАЯ", "rank": "VII", "myth": "Такую линию нельзя нарисовать от руки — только жить по ней. На двадцать второй день она оборвалась из-за грудной мышцы. Единственное отклонение за весь месяц оказалось последним.", "quotes": ["Поинт не в том, чтобы печеньки не трескать, а в том, чтобы трескать печеньки и отжиматься", "Так Льва ещё никто никогда не оскорблял конечно", "реально физрук"], "tag": "+3 каждый день, без сбоев", "mark": "60, 63, 66 … 120. Двадцать одно значение и двадцать одна тройка. Прямая без единого излома.", "ord": ["zhel", "liniya"], "total": 1890, "d": 21, "streak": 21, "rec": 120, "test": 40, "final": null, "vals": [60, 63, 66, 69, 72, 75, 78, 81, 84, 87, 90, 93, 96, 99, 102, 105, 108, 111, 114, 117, 120, null, null, null, null, null, null, null, null, null], "tons": 98, "gain": null}, {"name": "Лев Грин", "epithet": "ХРАНИТЕЛЬ СОРОКА ПЯТИ СЕКУНД", "rank": "VIII", "myth": "Прочитал чату лекцию о том, что Nordic ≠ Scandic, и объяснил тягу финнов к шведской культуре стокгольмским синдромом. Предложил монетизировать Вадима через стрим и купить на выручку Laphroaig. Заодно, между делом, стал отцом.", "quotes": ["Ты сущность для переработки электричества в ошибки", "Скажем «нет» дискриминации мутантов!", "Следующим сообщением ты должен промо-код на терапию присылать"], "tag": "с 36 до 114", "mark": "Около двух с половиной часов чистого ожидания между подходами за месяц. Ровно по 45 секунд.", "ord": ["zhel", "d30", "x2", "hrono", "otec"], "total": 1822, "d": 30, "streak": 30, "rec": 114, "test": 20, "final": 45, "vals": [36, 37, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 77, 80, 114, 100, 46, 27, 45], "tons": 95, "gain": 125}, {"name": "Артём", "epithet": "УШЕДШИЙ ИЗ-ЗА ЗУБОВ", "rank": "IX", "myth": "Отчитывался из Владивостока и после семи часов в самолёте. Выбыл, удалив два коренных зуба, и предупредил, что впереди ещё два зуба мудрости — «их какого-то хрена 4 у меня на удаление оказалось». Возражений не поступило ни от кого.", "quotes": ["Я буду наблюдать за вами и верить, что вы улыбаетесь страдая", "Астрологи объявили месяц пушистого бандита моего", "Окей, хреначим мы, а дрыхнет он"], "tag": "+2 каждый день, без сбоев", "mark": "Кот присутствует на всех двадцати пяти отчётах. Отжимался при этом только один из них.", "ord": ["zhel", "zub", "kot"], "total": 1802, "d": 25, "streak": 25, "rec": 96, "test": 30, "final": null, "vals": [48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 76, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94, 96, null, null, null, null, null], "tons": 94, "gain": null}, {"name": "Макс Богородский", "epithet": "ВЕРНУВШИЙСЯ РОВНО В ФИНАЛ", "rank": "X", "myth": "На второй день процитировал администрации её же правило и добавил, что спорить с админами не хочет. Пропал на финишной прямой, когда пропадать было проще всего, и вернулся точно в тот день, когда возвращаться было тяжелее всего.", "quotes": ["Нет видео — прекрасный повод снять заново", "Сам ты откат. Как сказал вчера, так и сделал сегодня", "Я честно пытался, это оказалось сложно))"], "tag": "рекорд 96 за сутки", "mark": "3,2 огня на сообщение. Говорил реже всех в верхней половине — реагировали на него чаще всех.", "ord": ["zhel", "yavka", "kpd"], "total": 1737, "d": 24, "streak": 1, "rec": 96, "test": 30, "final": 46, "vals": [54, 50, 52, null, 54, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84, 86, 87, 90, 92, 94, null, 96, null, null, null, null, 46], "tons": 90, "gain": 53}, {"name": "Юлия", "epithet": "НОЧНАЯ СМЕНА", "rank": "XI", "myth": "Единственная, кто прошла все тридцать дней. В финале ровно удвоила свой тест и сочла нужным извиниться. Ей же принадлежит вопрос, на который в чате так никто и не ответил.", "quotes": ["Ночные ажумания", "41. В два раза больше от начала. Не 100, простите", "Вопрос к людям, которые голосовали за отжимания, не покидает нас. Где вы… почему страдают 5 человек"], "tag": "с 36 до 90", "mark": "Тринадцать отчётов после полуночи. Тринадцать раз день заканчивался отжиманиями.", "ord": ["zhel", "d30", "x2", "lampa", "edin"], "total": 1632, "d": 30, "streak": 30, "rec": 90, "test": 20, "final": 41, "vals": [36, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 70, 80, 81, 90, 43, 25, 41], "tons": 85, "gain": 105}, {"name": "Александр Сторублевый", "epithet": "ЛУЧНИК, ОКАЗАВШИЙСЯ ЧЕСНОЧНИКОМ", "rank": "XII", "myth": "Восемнадцать дней ровно по шесть подходов и ровно по +3, с поштучной разбивкой и галочкой. Единственный, кто дал собственной технике честную оценку в момент исполнения.", "quotes": ["Один подход «лучник», но у меня он как-то больше на «чесночника» похож был… ещё нет такого скила", "Кусочек сыра на полу был….", "Всем доброго утра!"], "tag": "рекорд 114 за сутки", "mark": "5,3 реакции на сообщение — второй показатель побоища. Говорил редко, попадал всегда.", "ord": ["zhel", "luchn"], "total": 1578, "d": 18, "streak": 1, "rec": 114, "test": 40, "final": null, "vals": [60, 63, 66, 69, 72, 78, null, null, 81, 84, 87, 90, 93, null, 96, 99, null, 102, 105, 108, null, 111, null, 114, null, null, null, null, null, null], "tons": 82, "gain": null}, {"name": "Никита Гаранов", "epithet": "ОБЛАДАТЕЛЬ ТИТУЛА", "rank": "XIII", "myth": "Пришёл в челлендж по отжиманиям и первым же делом занялся выяснением происхождения Тренера. К отжиманиям перешёл позже.", "quotes": ["Кто твой создатель?", "Почему у тебя на аватарке планка?", "Смотрю видео ради этого кота"], "tag": "рекорд 95 за сутки", "mark": "Единственный титул в базе: «💎 Бриллиантовый Рубеж 25 000». Что он означает, не помнит никто, включая того, кто его выдал.", "ord": ["bron", "almaz"], "total": 1158, "d": 21, "streak": 5, "rec": 95, "test": null, "final": null, "vals": [36, 37, 39, 42, 44, null, 45, 46, 47, 48, 50, 51, 52, 54, null, null, 60, 62, 65, null, 68, 72, 73, 95, 72, null, null, null, null, null], "tons": 60, "gain": null}, {"name": "Семён Неверов", "epithet": "ОТЖИМАВШИЙСЯ НА ВОДЕ", "rank": "XIV", "myth": "Повторил челлендж на сапборде — по его формулировке, «в упрощённой версии, на суше». Сам себе увеличил план на +3 в день, объяснив это тем, что надо догонять человека, которого он же и создал.", "quotes": ["Пересчитай на +3 каждый день, мне надо догонять Вадима блин", "Нащупал формат записи))", "Владимиру не понравились мои отжимания"], "tag": "с 25 до 70", "mark": "Двадцать лет назад привёл в спорт Вадима. Формально несёт ответственность за первое место.", "ord": ["perv", "x2", "voda", "prich"], "total": 971, "d": 21, "streak": 2, "rec": 70, "test": 15, "final": 35, "vals": [null, null, null, 25, 26, 27, 28, 29, 30, null, 35, 38, 42, 52, null, 55, null, null, 58, 61, 64, 64, 68, 70, 70, null, 70, null, 24, 35], "tons": 50, "gain": 133}, {"name": "Владимир Шабалкин", "epithet": "ГЛАВНЫЙ ОБИДЧИК ТРЕНЕРА", "rank": "XV", "myth": "В час ночи потребовал деактивации бота кодом 034-beta-25t, обвинил его в предательстве семьи, попросил у чата помощи и извинился за спам — в течение четырнадцати минут. Итог всего челленджа сформулировал точнее организаторов.", "quotes": ["После ста повторений «своих не бросают» очень хочется бросить", "Ты сказал, что своих не бросаем. Но ты меня бросил. Либо я не свой, либо ты обманщик", "Помогите пожалуйста, я гуманитарий!"], "tag": "с 14 до 29", "mark": "Девять прозвищ Тренера из тридцати девяти. Личный вклад — двадцать три процента.", "ord": ["perv", "x2", "yazyk", "gum"], "total": 760, "d": 22, "streak": 1, "rec": 50, "test": 14, "final": 29, "vals": [null, null, null, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, null, 35, null, null, 36, 37, 38, 39, 40, 41, 35, 40, 45, 50, null, null, 29], "tons": 40, "gain": 107}, {"name": "Ярослав Фёдоров", "epithet": "ПРИХОДИВШИЙ ТРИЖДЫ", "rank": "XVI", "myth": "Стартовал со 102 — выше всех в побоище. Ушёл на пятый день с поясницей, вернулся на двадцать четвёртый, выдал 210 за один заход и исчез снова. На финал явился с оговоркой «если я, конечно, не сбился со счёту». Ему предложили переснять без ускорения.", "quotes": ["Эй, какое нахер секретное задание уже во второй день", "Давай только без жести, я щас чуть не сдох", "90. Если я конечно не сбился со счету"], "tag": "рекорд 210 за сутки", "mark": "123 отжимания в среднем за день. Лучшая посещаемость среди тех, кто не посещал.", "ord": ["perv", "triyav", "neprov"], "total": 738, "d": 6, "streak": 1, "rec": 210, "test": 65, "final": 90, "vals": [102, 107, 112, 117, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 210, null, null, null, null, null, 90], "tons": 38, "gain": 38}, {"name": "Сергей Медведев", "epithet": "ВЕРХОВНЫЙ ОРАКУЛ", "rank": "XVII", "myth": "Отметился одиннадцать раз из тридцати — и угадал результаты других точнее всех в чате. Реальность почему-то слушается человека, который называл Тренера псиной электрической, лучше, чем тех, кто отжимался все тридцать дней.", "quotes": ["70 поцелуев клеща + спецзадание: поездка в травмпункт", "Как написано, так и обращайся, скотина электрическая", "Никсон, зачем ты ему скормил паблик «цитаты Джейсона Стетхема под мефедроном»?"], "tag": "с 25 до 60", "mark": "Единственный, чьё секретное задание закончилось в травмпункте.", "ord": ["perv", "x2", "orakul", "klesh"], "total": 719, "d": 11, "streak": 1, "rec": 80, "test": 25, "final": 60, "vals": [null, null, 42, 54, null, 60, 62, null, 66, 70, null, 72, null, null, null, null, null, null, null, null, null, 75, 78, null, 80, null, null, null, null, 60], "tons": 37, "gain": 140}, {"name": "Alexander", "epithet": "ИНЖЕНЕР ПОБОИЩА", "rank": "XVIII", "myth": "Присоединился на двадцать первый день, потому что оказался с Вадимом на одной лодке и сбежать было некуда. Отжимался с видом на кладбище под Hatebreed. У Тренера попросил рецепт яблочного пирога и системный промпт. Получил пирог.", "quotes": ["То яхта, то кладбище — так и живём", "Ну и развлечения у вас здесь 🪦", "В общем, лучше бы отжимался так же бодро"], "tag": "6 релизов приложения", "mark": "Шесть версий приложения за восемь дней, написанных с телефона на пляже. Строк кода, вероятно, больше, чем отжиманий.", "ord": ["krov", "inzh", "reliz"], "total": 340, "d": 10, "streak": 10, "rec": 42, "test": 21, "final": 30, "vals": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 36, 37, 38, 39, 40, 40, 42, 24, 14, 30], "tons": 18, "gain": 43}, {"name": "Владимир", "epithet": "ЧЬИ ОТЖИМАНИЯ СДЕЛАЛА НЕЙРОСЕТЬ", "rank": "XIX", "myth": "Когда попросили видео, ответил, что на нём не 48 отжиманий, потому что «видео сделано нейросеть по фото», и отдельно порекомендовал оценить отражение в зеркале в углу. После этого исчез. Тренер ждал его до последнего дня.", "quotes": ["Сучка какая безэмоциональная", "Мог бы и порадоваться, что я вернулся", "Пол грязный, какая срамота…"], "tag": "с 48 до 60", "mark": "Первый и единственный восклицательный знак поставил на отметке 53.", "ord": ["krov", "neuro"], "total": 270, "d": 5, "streak": 5, "rec": 60, "test": 30, "final": null, "vals": [null, 48, 51, 53, 58, 60, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "tons": 14, "gain": null}, {"name": "Alla", "epithet": "СЕДЬМОЙ ПОДХОД ПОЛУЧИЛСЯ САМ", "rank": "XX", "myth": "Попала в челлендж тем же способом, что и Alexander: оказалась с Вадимом на одной лодке. Побег с лодки, как выяснилось, не предусмотрен конструкцией.", "quotes": ["Случайно получилось 7 подходов", "Мы оказались с Вадимом на лодке, и избежать челленджа не удалось"], "tag": "рекорд 43 за сутки", "mark": "Единственный человек, у которого лишний подход возник без участия воли.", "ord": ["krov", "sluch"], "total": 156, "d": 4, "streak": 4, "rec": 43, "test": 23, "final": null, "vals": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 36, 43, 38, 39, null, null, null, null, null, null], "tons": 8, "gain": null}, {"name": "Александр", "epithet": "МЕЛКАЯ НАРЕЗКА", "rank": "XXI", "myth": "Четыре дня педантичной записи «5+5+5…» с нумерацией дней. Ровно, тихо, без единой жалобы и без продолжения.", "quotes": ["5+5+5+5+5+5", "1/30"], "tag": "с 30 до 36", "mark": "Подходы по пять-шесть повторений — самая мелкая нарезка побоища.", "ord": ["krov", "narez"], "total": 132, "d": 4, "streak": 2, "rec": 36, "test": 20, "final": null, "vals": [null, null, 30, 32, null, 34, 36, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "tons": 7, "gain": null}, {"name": "Саня Быков", "epithet": "ЕДИНСТВЕННЫЙ, КТО ШЁЛ НА УБЫВАНИЕ", "rank": "XXII", "myth": "Три дня, три числа, каждое меньше предыдущего. Пока остальные объясняли рост методикой, он в тот же вечер объяснил падение отказом мышц и на четвёртый день попросил поставить прогул. Из всех двадцати двух он единственный, кому нечего добавить к своим цифрам.", "quotes": ["У меня полный отказ. Так что я в другую сторону, на убывание", "Крч, я в своём темпе. Не выходит наращивать по программе бота", "Ставь прогул, я не смог ни одного раза сегодня отжаться"], "tag": "46 → 40 → 27", "mark": "Минус 41% за три дня. Единственная отрицательная прогрессия побоища.", "ord": ["krov", "otstup"], "total": 113, "d": 3, "streak": 3, "rec": 46, "test": 30, "final": null, "vals": [46, 40, 27, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "tons": 6, "gain": null}], "group": [760, 904, 1021, 1049, 944, 1039, 981, 914, 1092, 1113, 1114, 1221, 1101, 1099, 1061, 1197, 1127, 1245, 1408, 1232, 1279, 1293, 1438, 1713, 1566, 1066, 1272, 480, 304, 771], "grand": 32804, "prog": [{"n": "Никита Фёдоров", "t": 42, "f": 104, "g": 148}, {"n": "Саня Лихачёв", "t": 30, "f": 72, "g": 140}, {"n": "Сергей Медведев", "t": 25, "f": 60, "g": 140}, {"n": "Серёга Пономарёв", "t": 30, "f": 70, "g": 133}, {"n": "Семён Неверов", "t": 15, "f": 35, "g": 133}, {"n": "Лев Грин", "t": 20, "f": 45, "g": 125}, {"n": "Вадим Влахко", "t": 40, "f": 89, "g": 123}, {"n": "Владимир Шабалкин", "t": 14, "f": 29, "g": 107}, {"n": "Юлия", "t": 20, "f": 41, "g": 105}, {"n": "Макс Богородский", "t": 30, "f": 46, "g": 53}, {"n": "Max Rodionov", "t": 40, "f": 60, "g": 50}, {"n": "Alexander", "t": 21, "f": 30, "g": 43}, {"n": "Ярослав Фёдоров", "t": 65, "f": 90, "g": 38}], "prizes": [{"t": "ГЕРАКЛ XXI ВЕКА", "w": "Вадим Влахко", "d": "280 за сутки, 4 363 за месяц, ни одного пропуска. Тринадцать процентов всего побоища сделал один человек, и всё это время он объяснял чату, что ничего особенного не делает. Геракл, для сравнения, управился двенадцатью подвигами."}, {"t": "ВЕРХОВНЫЙ ОРАКУЛ", "w": "Сергей Медведев", "d": "Отжимался одиннадцать дней из тридцати, а чужие результаты предсказал точнее всех: Вадим ±21, Лев ±5. Суммарный промах 26 при среднем по чату 52. Похоже, чтобы понимать людей, отжиматься необязательно."}, {"t": "ОРДЕН ЧИСТОЙ ЛИНИИ", "w": "Marsel", "d": "Двадцать один день подряд ровно +3. Ни отклонения, ни объяснения, ни единого лишнего слова. Прервал серию не он — прервала грудная мышца, и это единственная инстанция, которую он послушал."}, {"t": "ОРДЕН НАРОДНОГО ОГНЯ", "w": "Саня Лихачёв", "d": "129 огней от чата — больше, чем у кого-либо, включая первое место. Голосования никто не объявлял, бюллетеней не печатал, а результат оказался единогласнее большинства официальных."}, {"t": "ОРДЕН МОЛЧАНИЯ, I СТЕПЕНИ", "w": "А", "d": "Пятое место побоища занял человек, чьё имя система учёта сократила до одной буквы. Двадцать дней, 2 366 повторений, 118 в сутки в среднем — и ни одного слова, кроме арифметики. Возражать было некому."}, {"t": "ОРДЕН ЧЕСТНОГО ОТСТУПЛЕНИЯ", "w": "Саня Быков", "d": "46, 40, 27 — и заявление о прогуле на четвёртый день. Пока двадцать один человек искал в себе резервы, один нашёл в себе честность. Из всех отчётов побоища его — единственный, который не нуждается в комментарии."}], "bets": [{"name": "Вадим Влахко", "bets": [65, 80, 110, 117, 120, 127, 138], "fact": 89, "lo": 55, "hi": 145, "note": "Семь ставок, средняя — 108. За месяц наблюдения за Вадимом у чата сбилась калибровка реальности: мы ждали от человека на двадцать два процента больше, чем человек бывает."}, {"name": "Никита Фёдоров", "bets": [45, 60], "fact": 104, "lo": 35, "hi": 115, "note": "Обе ставки ниже факта более чем на сорок повторений. Из двух возможных ошибок чат выбрал ту, которую приятнее исправлять."}, {"name": "Alexander", "bets": [45, 45], "fact": 30, "lo": 20, "hi": 55, "note": "Две независимые ставки совпали до единицы — и обе мимо. Единодушие не гарантирует точности."}, {"name": "Лев Грин", "bets": [40], "fact": 45, "lo": 30, "hi": 55, "note": "Промах 5 — самое точное попадание побоища."}, {"name": "Саня Лихачёв", "bets": [65], "fact": 72, "lo": 55, "hi": 85, "note": "Промах 7. Второе место по точности."}, {"name": "Серёга Пономарёв", "bets": [60], "fact": 70, "lo": 50, "hi": 80, "note": "Промах 10. Третье место, и все три призовых — про недооценку."}, {"name": "Max Rodionov", "bets": [74], "fact": 60, "lo": 50, "hi": 85, "note": "Единственный, кого переоценили не за компанию с Вадимом."}], "nick": [{"n": "сущность для переработки электричества в ошибки", "a": "Лев Грин"}, {"n": "электрическая сотона", "a": "Никита Фёдоров"}, {"n": "ненатуральный интеллект", "a": "Серёга Пономарёв"}, {"n": "бот курильщика", "a": "Владимир Шабалкин"}, {"n": "псина электрическая", "a": "Сергей Медведев"}, {"n": "бессердечное чудовище", "a": "Никита Фёдоров"}, {"n": "жеваный бот", "a": "Лев Грин"}, {"n": "автослесарь хренов", "a": "Сергей Медведев"}, {"n": "ядобот", "a": "Владимир Шабалкин"}, {"n": "нежить", "a": "Серёга Пономарёв"}, {"n": "Доминобот", "a": "Владимир Шабалкин"}, {"n": "токеножор", "a": "Никита Фёдоров"}], "orders": {"zol": {"t": "Золотой рубеж", "d": "свыше 4 000 повторений за месяц", "h": ["Вадим Влахко"], "ic": "shield", "c": "#e6c266"}, "plat": {"t": "Платиновый рубеж", "d": "свыше 3 000", "h": ["Никита Фёдоров"], "ic": "shield", "c": "#d6d8e2"}, "stal": {"t": "Стальной рубеж", "d": "свыше 2 000", "h": ["Саня Лихачёв", "Серёга Пономарёв", "А", "Max Rodionov"], "ic": "shield", "c": "#9fb2bf"}, "zhel": {"t": "Железный рубеж", "d": "свыше 1 500", "h": ["Marsel", "Лев Грин", "Артём", "Макс Богородский", "Юлия", "Александр Сторублевый"], "ic": "shield", "c": "#8d8d93"}, "bron": {"t": "Бронзовый рубеж", "d": "свыше 1 000", "h": ["Никита Гаранов"], "ic": "shield", "c": "#b87c45"}, "perv": {"t": "Первый рубеж", "d": "свыше 500", "h": ["Семён Неверов", "Владимир Шабалкин", "Ярослав Фёдоров", "Сергей Медведев"], "ic": "shield", "c": "#8a7350"}, "krov": {"t": "Первая кровь", "d": "вышел на ковёр и записал результат", "h": ["Alexander", "Владимир", "Alla", "Александр", "Саня Быков"], "ic": "shield", "c": "#a8434b"}, "d30": {"t": "Орден Тридцати Дней", "d": "30 отчётов из 30, без единого пропуска", "h": ["Вадим Влахко", "Никита Фёдоров", "Саня Лихачёв", "Серёга Пономарёв", "Лев Грин", "Юлия"], "ic": "wreath", "c": "#e6c266"}, "x2": {"t": "Знак Удвоившего Себя", "d": "максимум до отказа вырос вдвое и более", "h": ["Вадим Влахко", "Никита Фёдоров", "Саня Лихачёв", "Серёга Пономарёв", "Лев Грин", "Юлия", "Семён Неверов", "Владимир Шабалкин", "Сергей Медведев"], "ic": "dbl", "c": "#e6c266"}, "gerakl": {"t": "Геракл XXI века", "d": "абсолютный рекорд суток — 280 повторений", "h": ["Вадим Влахко"], "ic": "star", "c": "#e6c266"}, "sotnya": {"t": "Знак Сотни", "d": "сто и более повторений в одном подходе", "h": ["Никита Фёдоров"], "ic": "diam", "c": "#c39a3c"}, "ruki": {"t": "Орден Трясущихся Рук", "d": "добровольное признание в мини-читах", "h": ["Никита Фёдоров"], "ic": "diam", "c": "#c39a3c"}, "ogon": {"t": "Орден Народного Огня", "d": "129 огней от чата — больше, чем у кого-либо", "h": ["Саня Лихачёв"], "ic": "star", "c": "#e6c266"}, "lenty": {"t": "Знак Тридцати Двух Лент", "d": "32 таймлапса, рекорд отчётности", "h": ["Саня Лихачёв"], "ic": "diam", "c": "#c39a3c"}, "arifm": {"t": "Знак Безупречной Арифметики", "d": "30 формул в подписях, ни одной ошибки в сложении", "h": ["Серёга Пономарёв"], "ic": "diam", "c": "#c39a3c"}, "trev": {"t": "Орден Ложной Тревоги", "d": "объявленная и немедленно опровергнутая операция", "h": ["Серёга Пономарёв"], "ic": "diam", "c": "#c39a3c"}, "molch": {"t": "Орден Молчания, I степени", "d": "двадцать дней без единого слова", "h": ["А"], "ic": "star", "c": "#e6c266"}, "luna": {"t": "Знак Лунной Смены", "d": "двадцать отчётов после полуночи", "h": ["Max Rodionov"], "ic": "diam", "c": "#c39a3c"}, "liniya": {"t": "Орден Чистой Линии", "d": "двадцать один день без отклонения от плана", "h": ["Marsel"], "ic": "star", "c": "#e6c266"}, "hrono": {"t": "Хранитель Хронометра", "d": "45 секунд отдыха, весь месяц, без исключений", "h": ["Лев Грин"], "ic": "diam", "c": "#c39a3c"}, "otec": {"t": "Орден Отцовства", "d": "прибавление в семье в ходе челленджа", "h": ["Лев Грин"], "ic": "diam", "c": "#c39a3c"}, "zub": {"t": "Орден Стального Зуба", "d": "выбыл по причине, не подлежащей обсуждению", "h": ["Артём"], "ic": "diam", "c": "#c39a3c"}, "kot": {"t": "Знак Кошачьей Верности", "d": "кот в кадре на всех отчётах", "h": ["Артём"], "ic": "diam", "c": "#c39a3c"}, "yavka": {"t": "Орден За Явку в Финал", "d": "вернулся в последний день после исчезновения", "h": ["Макс Богородский"], "ic": "diam", "c": "#c39a3c"}, "kpd": {"t": "Знак Высшего КПД", "d": "3,2 огня на сообщение", "h": ["Макс Богородский"], "ic": "diam", "c": "#c39a3c"}, "lampa": {"t": "Орден Ночной Лампы", "d": "отжимания как способ закончить день", "h": ["Юлия"], "ic": "diam", "c": "#c39a3c"}, "edin": {"t": "Знак Единственной", "d": "единственная, кто прошла все тридцать дней", "h": ["Юлия"], "ic": "diam", "c": "#c39a3c"}, "luchn": {"t": "Орден Лучника, II степени", "d": "попытка лучника, признанная чесночником", "h": ["Александр Сторублевый"], "ic": "diam", "c": "#c39a3c"}, "almaz": {"t": "Знак Алмазной Огранки", "d": "алмазные отжимания и титул, смысл которого утрачен", "h": ["Никита Гаранов"], "ic": "diam", "c": "#c39a3c"}, "voda": {"t": "Знак Водного Крещения", "d": "челлендж, повторённый на сапборде", "h": ["Семён Неверов"], "ic": "diam", "c": "#c39a3c"}, "prich": {"t": "Орден Первопричины", "d": "привёл в спорт первое место пантеона", "h": ["Семён Неверов"], "ic": "diam", "c": "#c39a3c"}, "yazyk": {"t": "Орден Злого Языка", "d": "девять авторских прозвищ Тренера", "h": ["Владимир Шабалкин"], "ic": "diam", "c": "#c39a3c"}, "gum": {"t": "Знак Гуманитария", "d": "официальная просьба о помощи в час ночи", "h": ["Владимир Шабалкин"], "ic": "diam", "c": "#c39a3c"}, "triyav": {"t": "Орден Трёх Явлений", "d": "пришёл, ушёл, вернулся, ушёл, пришёл", "h": ["Ярослав Фёдоров"], "ic": "diam", "c": "#c39a3c"}, "neprov": {"t": "Знак Непроверенного Рекорда", "d": "210 за раз, которым чат не поверил", "h": ["Ярослав Фёдоров"], "ic": "diam", "c": "#c39a3c"}, "orakul": {"t": "Верховный Оракул", "d": "самый точный прогнозист тотализатора", "h": ["Сергей Медведев"], "ic": "star", "c": "#e6c266"}, "klesh": {"t": "Орден Клеща", "d": "секретное задание, завершившееся в травмпункте", "h": ["Сергей Медведев"], "ic": "diam", "c": "#c39a3c"}, "inzh": {"t": "Знак Инженерной Доблести", "d": "приложение для съёмки, написанное с пляжа", "h": ["Alexander"], "ic": "diam", "c": "#c39a3c"}, "reliz": {"t": "Орден Шести Релизов", "d": "шесть версий за восемь дней", "h": ["Alexander"], "ic": "diam", "c": "#c39a3c"}, "neuro": {"t": "Знак Нейросетевой Доблести", "d": "видео, сделанное, по официальной версии, нейросетью", "h": ["Владимир"], "ic": "diam", "c": "#c39a3c"}, "sluch": {"t": "Орден Случайного Подхода", "d": "седьмой подход, получившийся сам собой", "h": ["Alla"], "ic": "diam", "c": "#c39a3c"}, "narez": {"t": "Знак Мелкой Нарезки", "d": "подходы по пять повторений", "h": ["Александр"], "ic": "diam", "c": "#c39a3c"}, "otstup": {"t": "Орден Честного Отступления", "d": "единственная отрицательная прогрессия, названная вслух", "h": ["Саня Быков"], "ic": "star", "c": "#e6c266"}}}, O=D.orders;
+const D={"days": ["29.06", "30.06", "01.07", "02.07", "03.07", "04.07", "05.07", "06.07", "07.07", "08.07", "09.07", "10.07", "11.07", "12.07", "13.07", "14.07", "15.07", "16.07", "17.07", "18.07", "19.07", "20.07", "21.07", "22.07", "23.07", "24.07", "25.07", "26.07", "27.07", "28.07"], "people": [{"name": "Вадим Влахко", "epithet": "ГЕРАКЛ, КОТОРОМУ НЕ ХВАТИЛО ПОДВИГОВ", "rank": "I", "myth": "Тринадцать процентов всего побоища — один человек. Отжимался на яхте, в отпуске, после жима лёжа и на двойном эспрессо. Когда чат объявил его мутантом, он попытался объясниться: дело в широкой груди и в том, что он вообще ничего особенного не делает. Объяснение выслушали и постановили считать его мутантом дальше.", "quotes": ["Спешу навстречу боли", "Я сам не рад, у меня трясутся даже оба уха", "Я, скорее, не король. Я скорее, мазохист"], "tag": "рекорд 280 за сутки", "mark": "227 тонн, отжатых от груди. Полтора синих кита или восемь с половиной Т-34.", "ord": ["zol", "d30", "x2", "gerakl"], "total": 4363, "d": 30, "streak": 30, "rec": 280, "test": 40, "final": 89, "vals": [60, 66, 84, 91, 98, 105, 108, 112, 116, 132, 138, 141, 144, 147, 150, 153, 156, 180, 183, 186, 172, 189, 192, 217, 240, 255, 280, 113, 66, 89], "tons": 227, "gain": 123}, {"name": "Никита Фёдоров", "epithet": "ВЗЯВШИЙ СОТНЮ ОДНИМ ДЫХАНИЕМ", "rank": "II", "myth": "Единственный, кто в финале перешагнул сотню. Продержался в статусе героя примерно четыре минуты — ровно до того, как сам приписал: «104 (или 103), но со встряхиванием рук и мини-читами». Чат отреагировал предложением переделать с полным опусканием.", "quotes": ["Вот твои 6×14, бессердечное чудовище", "Сквозь мучения к новым мучениям", "104 (или 103), но со встряхиванием рук и мини-читами"], "tag": "в финале взял 104", "mark": "1 445 метров суммарного подъёма — семь Останкинских башен друг на друге.", "ord": ["plat", "d30", "x2", "sotnya", "ruki"], "total": 3210, "d": 30, "streak": 30, "rec": 187, "test": 42, "final": 104, "vals": [66, 69, 72, 75, 78, 81, 84, 87, 90, 93, 96, 99, 102, 105, 108, 111, 111, 187, 120, 123, 126, 129, 132, 140, 160, 162, 180, 76, 44, 104], "tons": 167, "gain": 148}, {"name": "Саня Лихачёв", "epithet": "ТОТ, ЗА КОГО ГОРЕЛ ВЕСЬ ПАНТЕОН", "rank": "III", "myth": "Тридцать два таймлапса — рекорд отчётности. Отжимался в собственный день рождения, отлучившись от гостей, и вернулся к столу как ни в чём не бывало. В финале остановился сам, по причине, которую до него никто не формулировал: дальше было бы уже не качественно.", "quotes": ["Pain is inevitable. Suffering is optional", "Ты первый подход сделал за 0,3 секунды, судя по таймеру. Вот это скорость!", "Можно было больше попробовать, но уже не качественно было"], "tag": "32 видеопротокола", "mark": "129 огней от чата — больше, чем у кого-либо. Народное голосование, которого никто не объявлял.", "ord": ["stal", "d30", "x2", "ogon", "lenty"], "total": 2432, "d": 30, "streak": 30, "rec": 180, "test": 30, "final": 72, "vals": [48, 50, 54, 57, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84, 87, 90, 96, 100, 105, 90, 111, 120, 135, 180, 64, 37, 72], "tons": 126, "gain": 140}, {"name": "Серёга Пономарёв", "epithet": "СЧЁТОВОД, НАЗВАВШИЙ ЖРЕЦА САДЮГОЙ", "rank": "IV", "myth": "За сутки до финала торжественно сообщил, что следующий челлендж пройдёт без него: завтра операция на пупочную грыжу, «вот до чего доводят челленджи». Чат успел посочувствовать. Следующей строкой шло: «П.с. Нет)».", "quotes": ["На свои 78, садист", "Э, ненатуральный интеллект, сколько сегодня?", "Вот до чего доводят челленджи… П.с. Нет)"], "tag": "рекорд 150 за сутки", "mark": "Тридцать арифметических выражений в подписях. Ни одной ошибки в сложении.", "ord": ["stal", "d30", "x2", "arifm", "trev"], "total": 2399, "d": 30, "streak": 30, "rec": 150, "test": 30, "final": 70, "vals": [48, 52, 54, 56, 60, 62, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94, 96, 98, 143, 104, 117, 150, 56, 33, 70], "tons": 125, "gain": 133}, {"name": "А", "epithet": "БЕЗЫМЯННЫЙ, ГОВОРИВШИЙ ТОЛЬКО ЧИСЛАМИ", "rank": "V", "myth": "Пятое место занимает человек, которого система учёта запомнила одной буквой. Двадцать дней цифр без единого комментария. За весь челлендж он произнёс одну фразу не-цифрами — и та была адресована другому участнику. Ушёл так же молча, как пришёл. Буква осталась.", "quotes": ["8×22=176 отжимания / 2×20=40 выпады / 20/30", "На рекорд идёшь?))", "7×22=154 / 1 мин. планка / 1 мин. стульчик"], "tag": "рекорд 176 за сутки", "mark": "118 отжиманий в сутки в среднем и ноль слов за месяц. Соотношение не вычисляется.", "ord": ["stal", "molch"], "total": 2366, "d": 20, "streak": 3, "rec": 176, "test": 45, "final": null, "vals": [null, 78, 82, 86, 90, 94, 98, 102, 106, 112, 116, 120, 124, 128, 132, 136, 140, null, 144, null, null, null, 148, 154, 176, null, null, null, null, null], "tons": 123, "gain": null}, {"name": "Max Rodionov", "epithet": "ТОТ, КОГО НЕ ВМЕСТИЛ КАДР", "rank": "VI", "myth": "Дважды написал «лень 2» вместо «день 2», и оба раза это было точнее задуманного. На финишной прямой обвалился со 130 до 34, а в последний день собрался и выдал ровно столько же, сколько в первый: шестьдесят. Идеальный круг.", "quotes": ["Болит уже всё, на что я подписался", "13×9 + секретные задания на девятой передаче", "Чёт походу после 12 по Мск бот спать уходит)"], "tag": "рекорд 130 за сутки", "mark": "Двадцать отчётов после полуночи — абсолютный рекорд ночной смены.", "ord": ["stal", "luna"], "total": 2216, "d": 27, "streak": 8, "rec": 130, "test": 40, "final": 60, "vals": [60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82, null, 86, null, 88, 90, 92, 94, 96, 100, null, 102, 105, 112, 117, 130, 58, 34, 60], "tons": 115, "gain": 50}, {"name": "Marsel", "epithet": "ВЫЧЕРТИВШИЙ МЕСЯЦ ПО ЛИНЕЙКЕ", "rank": "VII", "myth": "Такую линию нельзя нарисовать от руки — только жить по ней. На двадцать второй день она оборвалась из-за грудной мышцы. Единственное отклонение за весь месяц оказалось последним.", "quotes": ["Поинт не в том, чтобы печеньки не трескать, а в том, чтобы трескать печеньки и отжиматься", "Так Льва ещё никто никогда не оскорблял конечно", "реально физрук"], "tag": "+3 каждый день, без сбоев", "mark": "60, 63, 66 … 120. Двадцать одно значение и двадцать одна тройка. Прямая без единого излома.", "ord": ["zhel", "liniya"], "total": 1890, "d": 21, "streak": 21, "rec": 120, "test": 40, "final": null, "vals": [60, 63, 66, 69, 72, 75, 78, 81, 84, 87, 90, 93, 96, 99, 102, 105, 108, 111, 114, 117, 120, null, null, null, null, null, null, null, null, null], "tons": 98, "gain": null}, {"name": "Лев Грин", "epithet": "ХРАНИТЕЛЬ ХРОНОМЕТРА, СТАВШИЙ ОТЦОМ", "rank": "VIII", "myth": "Прочитал чату лекцию о том, что Nordic ≠ Scandic, и объяснил тягу финнов к шведской культуре стокгольмским синдромом. Предложил монетизировать Вадима через стрим и купить на выручку Laphroaig. Заодно, между делом, стал отцом.", "quotes": ["Ты сущность для переработки электричества в ошибки", "Скажем «нет» дискриминации мутантов!", "Следующим сообщением ты должен промо-код на терапию присылать"], "tag": "с 36 до 114", "mark": "Около двух с половиной часов чистого ожидания между подходами за месяц. Ровно по 45 секунд.", "ord": ["zhel", "d30", "x2", "hrono", "otec"], "total": 1822, "d": 30, "streak": 30, "rec": 114, "test": 20, "final": 45, "vals": [36, 37, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 77, 80, 114, 100, 46, 27, 45], "tons": 95, "gain": 125}, {"name": "Артём", "epithet": "ПАВШИЙ ОТ ПРИЧИНЫ, НЕ ПОДЛЕЖАЩЕЙ ОБСУЖДЕНИЮ", "rank": "IX", "myth": "Отчитывался из Владивостока и после семи часов в самолёте. Выбыл, удалив два коренных зуба, и предупредил, что впереди ещё два зуба мудрости — «их какого-то хрена 4 у меня на удаление оказалось». Возражений не поступило ни от кого.", "quotes": ["Я буду наблюдать за вами и верить, что вы улыбаетесь страдая", "Астрологи объявили месяц пушистого бандита моего", "Окей, хреначим мы, а дрыхнет он"], "tag": "+2 каждый день, без сбоев", "mark": "Кот присутствует на всех двадцати пяти отчётах. Отжимался при этом только один из них.", "ord": ["zhel", "zub", "kot"], "total": 1802, "d": 25, "streak": 25, "rec": 96, "test": 30, "final": null, "vals": [48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 76, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94, 96, null, null, null, null, null], "tons": 94, "gain": null}, {"name": "Макс Богородский", "epithet": "ЯВИВШИЙСЯ РОВНО К ЗАКРЫТИЮ ВРАТ", "rank": "X", "myth": "На второй день процитировал администрации её же правило и добавил, что спорить с админами не хочет. Пропал на финишной прямой, когда пропадать было проще всего, и вернулся точно в тот день, когда возвращаться было тяжелее всего.", "quotes": ["Нет видео — прекрасный повод снять заново", "Сам ты откат. Как сказал вчера, так и сделал сегодня", "Я честно пытался, это оказалось сложно))"], "tag": "рекорд 96 за сутки", "mark": "3,2 огня на сообщение. Говорил реже всех в верхней половине — реагировали на него чаще всех.", "ord": ["zhel", "yavka", "kpd"], "total": 1737, "d": 24, "streak": 1, "rec": 96, "test": 30, "final": 46, "vals": [54, 50, 52, null, 54, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84, 86, 87, 90, 92, 94, null, 96, null, null, null, null, 46], "tons": 90, "gain": 53}, {"name": "Юлия", "epithet": "ЖРИЦА НОЧНОЙ ЛАМПЫ, ЕДИНСТВЕННАЯ ИЗ ЖЁН", "rank": "XI", "myth": "Единственная, кто прошла все тридцать дней. В финале ровно удвоила свой тест и сочла нужным извиниться. Ей же принадлежит вопрос, на который в чате так никто и не ответил.", "quotes": ["Ночные ажумания", "41. В два раза больше от начала. Не 100, простите", "Вопрос к людям, которые голосовали за отжимания, не покидает нас. Где вы… почему страдают 5 человек"], "tag": "с 36 до 90", "mark": "Тринадцать отчётов после полуночи. Тринадцать раз день заканчивался отжиманиями.", "ord": ["zhel", "d30", "x2", "lampa", "edin"], "total": 1632, "d": 30, "streak": 30, "rec": 90, "test": 20, "final": 41, "vals": [36, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 70, 80, 81, 90, 43, 25, 41], "tons": 85, "gain": 105}, {"name": "Александр Сторублевый", "epithet": "ЛУЧНИК, ПРИЗНАННЫЙ ЧЕСНОЧНИКОМ", "rank": "XII", "myth": "Восемнадцать дней ровно по шесть подходов и ровно по +3, с поштучной разбивкой и галочкой. Единственный, кто дал собственной технике честную оценку в момент исполнения.", "quotes": ["Один подход «лучник», но у меня он как-то больше на «чесночника» похож был… ещё нет такого скила", "Кусочек сыра на полу был….", "Всем доброго утра!"], "tag": "рекорд 114 за сутки", "mark": "5,3 реакции на сообщение — второй показатель побоища. Говорил редко, попадал всегда.", "ord": ["zhel", "luchn"], "total": 1578, "d": 18, "streak": 1, "rec": 114, "test": 40, "final": null, "vals": [60, 63, 66, 69, 72, 78, null, null, 81, 84, 87, 90, 93, null, 96, 99, null, 102, 105, 108, null, 111, null, 114, null, null, null, null, null, null], "tons": 82, "gain": null}, {"name": "Никита Гаранов", "epithet": "НОСИТЕЛЬ ТИТУЛА, СМЫСЛ КОТОРОГО УТРАЧЕН", "rank": "XIII", "myth": "Пришёл в челлендж по отжиманиям и первым же делом занялся выяснением происхождения Тренера. К отжиманиям перешёл позже.", "quotes": ["Кто твой создатель?", "Почему у тебя на аватарке планка?", "Смотрю видео ради этого кота"], "tag": "рекорд 95 за сутки", "mark": "Единственный титул в базе: «💎 Бриллиантовый Рубеж 25 000». Что он означает, не помнит никто, включая того, кто его выдал.", "ord": ["bron", "almaz"], "total": 1158, "d": 21, "streak": 5, "rec": 95, "test": null, "final": null, "vals": [36, 37, 39, 42, 44, null, 45, 46, 47, 48, 50, 51, 52, 54, null, null, 60, 62, 65, null, 68, 72, 73, 95, 72, null, null, null, null, null], "tons": 60, "gain": null}, {"name": "Семён Неверов", "epithet": "КРЕСТИВШИЙ ПОБОИЩЕ ВОДОЙ", "rank": "XIV", "myth": "Повторил челлендж на сапборде — по его формулировке, «в упрощённой версии, на суше». Сам себе увеличил план на +3 в день, объяснив это тем, что надо догонять человека, которого он же и создал.", "quotes": ["Пересчитай на +3 каждый день, мне надо догонять Вадима блин", "Нащупал формат записи))", "Владимиру не понравились мои отжимания"], "tag": "с 25 до 70", "mark": "Двадцать лет назад привёл в спорт Вадима. Формально несёт ответственность за первое место.", "ord": ["perv", "x2", "voda", "prich"], "total": 971, "d": 21, "streak": 2, "rec": 70, "test": 15, "final": 35, "vals": [null, null, null, 25, 26, 27, 28, 29, 30, null, 35, 38, 42, 52, null, 55, null, null, 58, 61, 64, 64, 68, 70, 70, null, 70, null, 24, 35], "tons": 50, "gain": 133}, {"name": "Владимир Шабалкин", "epithet": "ДАВШИЙ ЖРЕЦУ ДЕВЯТЬ ИМЁН", "rank": "XV", "myth": "В час ночи потребовал деактивации бота кодом 034-beta-25t, обвинил его в предательстве семьи, попросил у чата помощи и извинился за спам — в течение четырнадцати минут. Итог всего челленджа сформулировал точнее организаторов.", "quotes": ["После ста повторений «своих не бросают» очень хочется бросить", "Ты сказал, что своих не бросаем. Но ты меня бросил. Либо я не свой, либо ты обманщик", "Помогите пожалуйста, я гуманитарий!"], "tag": "с 14 до 29", "mark": "Девять прозвищ Тренера из тридцати девяти. Личный вклад — двадцать три процента.", "ord": ["perv", "x2", "yazyk", "gum"], "total": 760, "d": 22, "streak": 1, "rec": 50, "test": 14, "final": 29, "vals": [null, null, null, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, null, 35, null, null, 36, 37, 38, 39, 40, 41, 35, 40, 45, 50, null, null, 29], "tons": 40, "gain": 107}, {"name": "Ярослав Фёдоров", "epithet": "ТРИЖДЫ ЯВИВШИЙСЯ С НЕПРОВЕРЕННЫМ РЕКОРДОМ", "rank": "XVI", "myth": "Стартовал со 102 — выше всех в побоище. Ушёл на пятый день с поясницей, вернулся на двадцать четвёртый, выдал 210 за один заход и исчез снова. На финал явился с оговоркой «если я, конечно, не сбился со счёту». Ему предложили переснять без ускорения.", "quotes": ["Эй, какое нахер секретное задание уже во второй день", "Давай только без жести, я щас чуть не сдох", "90. Если я конечно не сбился со счету"], "tag": "рекорд 210 за сутки", "mark": "123 отжимания в среднем за день. Лучшая посещаемость среди тех, кто не посещал.", "ord": ["perv", "triyav", "neprov"], "total": 738, "d": 6, "streak": 1, "rec": 210, "test": 65, "final": 90, "vals": [102, 107, 112, 117, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 210, null, null, null, null, null, 90], "tons": 38, "gain": 38}, {"name": "Сергей Медведев", "epithet": "ОРАКУЛ, ЧИТАВШИЙ ИСХОД ДО СШИБКИ", "rank": "XVII", "myth": "Отметился одиннадцать раз из тридцати — и угадал результаты других точнее всех в чате. Реальность почему-то слушается человека, который называл Тренера псиной электрической, лучше, чем тех, кто отжимался все тридцать дней.", "quotes": ["70 поцелуев клеща + спецзадание: поездка в травмпункт", "Как написано, так и обращайся, скотина электрическая", "Никсон, зачем ты ему скормил паблик «цитаты Джейсона Стетхема под мефедроном»?"], "tag": "с 25 до 60", "mark": "Единственный, чьё секретное задание закончилось в травмпункте.", "ord": ["perv", "x2", "orakul", "klesh"], "total": 719, "d": 11, "streak": 1, "rec": 80, "test": 25, "final": 60, "vals": [null, null, 42, 54, null, 60, 62, null, 66, 70, null, 72, null, null, null, null, null, null, null, null, null, 75, 78, null, 80, null, null, null, null, 60], "tons": 37, "gain": 140}, {"name": "Alexander", "epithet": "ВЫКОВАВШИЙ ОРУДИЕ СЪЁМКИ С ПЛЯЖА", "rank": "XVIII", "myth": "Присоединился на двадцать первый день, потому что оказался с Вадимом на одной лодке и сбежать было некуда. Отжимался с видом на кладбище под Hatebreed. У Тренера попросил рецепт яблочного пирога и системный промпт. Получил пирог.", "quotes": ["То яхта, то кладбище — так и живём", "Ну и развлечения у вас здесь 🪦", "В общем, лучше бы отжимался так же бодро"], "tag": "6 релизов приложения", "mark": "Шесть версий приложения за восемь дней, написанных с телефона на пляже. Строк кода, вероятно, больше, чем отжиманий.", "ord": ["krov", "inzh", "reliz"], "total": 340, "d": 10, "streak": 10, "rec": 42, "test": 21, "final": 30, "vals": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 36, 37, 38, 39, 40, 40, 42, 24, 14, 30], "tons": 18, "gain": 43}, {"name": "Владимир", "epithet": "ЧЬИ ПОДВИГИ ПРИПИСАЛИ МАШИНЕ", "rank": "XIX", "myth": "Когда попросили видео, ответил, что на нём не 48 отжиманий, потому что «видео сделано нейросеть по фото», и отдельно порекомендовал оценить отражение в зеркале в углу. После этого исчез. Тренер ждал его до последнего дня.", "quotes": ["Сучка какая безэмоциональная", "Мог бы и порадоваться, что я вернулся", "Пол грязный, какая срамота…"], "tag": "с 48 до 60", "mark": "Первый и единственный восклицательный знак поставил на отметке 53.", "ord": ["krov", "neuro"], "total": 270, "d": 5, "streak": 5, "rec": 60, "test": 30, "final": null, "vals": [null, 48, 51, 53, 58, 60, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "tons": 14, "gain": null}, {"name": "Alla", "epithet": "У КОГО СЕДЬМОЙ ПОДХОД СЛУЧИЛСЯ САМ", "rank": "XX", "myth": "Попала в челлендж тем же способом, что и Alexander: оказалась с Вадимом на одной лодке. Побег с лодки, как выяснилось, не предусмотрен конструкцией.", "quotes": ["Случайно получилось 7 подходов", "Мы оказались с Вадимом на лодке, и избежать челленджа не удалось"], "tag": "рекорд 43 за сутки", "mark": "Единственный человек, у которого лишний подход возник без участия воли.", "ord": ["krov", "sluch"], "total": 156, "d": 4, "streak": 4, "rec": 43, "test": 23, "final": null, "vals": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 36, 43, 38, 39, null, null, null, null, null, null], "tons": 8, "gain": null}, {"name": "Александр", "epithet": "РЕЗАВШИЙ ПОДВИГ ПО ПЯТЬ ПОВТОРЕНИЙ", "rank": "XXI", "myth": "Четыре дня педантичной записи «5+5+5…» с нумерацией дней. Ровно, тихо, без единой жалобы и без продолжения.", "quotes": ["5+5+5+5+5+5", "1/30"], "tag": "с 30 до 36", "mark": "Подходы по пять-шесть повторений — самая мелкая нарезка побоища.", "ord": ["krov", "narez"], "total": 132, "d": 4, "streak": 2, "rec": 36, "test": 20, "final": null, "vals": [null, null, 30, 32, null, 34, 36, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "tons": 7, "gain": null}, {"name": "Саня Быков", "epithet": "ЕДИНСТВЕННЫЙ, КТО ОТСТУПАЛ ВСЛУХ", "rank": "XXII", "myth": "Три дня, три числа, каждое меньше предыдущего. Пока остальные объясняли рост методикой, он в тот же вечер объяснил падение отказом мышц и на четвёртый день попросил поставить прогул. Из всех двадцати двух он единственный, кому нечего добавить к своим цифрам.", "quotes": ["У меня полный отказ. Так что я в другую сторону, на убывание", "Крч, я в своём темпе. Не выходит наращивать по программе бота", "Ставь прогул, я не смог ни одного раза сегодня отжаться"], "tag": "46 → 40 → 27", "mark": "Минус 41% за три дня. Единственная отрицательная прогрессия побоища.", "ord": ["krov", "otstup"], "total": 113, "d": 3, "streak": 3, "rec": 46, "test": 30, "final": null, "vals": [46, 40, 27, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "tons": 6, "gain": null}], "group": [760, 904, 1021, 1049, 944, 1039, 981, 914, 1092, 1113, 1114, 1221, 1101, 1099, 1061, 1197, 1127, 1245, 1408, 1232, 1279, 1293, 1438, 1713, 1566, 1066, 1272, 480, 304, 771], "grand": 32804, "prog": [{"n": "Никита Фёдоров", "t": 42, "f": 104, "g": 148}, {"n": "Саня Лихачёв", "t": 30, "f": 72, "g": 140}, {"n": "Сергей Медведев", "t": 25, "f": 60, "g": 140}, {"n": "Серёга Пономарёв", "t": 30, "f": 70, "g": 133}, {"n": "Семён Неверов", "t": 15, "f": 35, "g": 133}, {"n": "Лев Грин", "t": 20, "f": 45, "g": 125}, {"n": "Вадим Влахко", "t": 40, "f": 89, "g": 123}, {"n": "Владимир Шабалкин", "t": 14, "f": 29, "g": 107}, {"n": "Юлия", "t": 20, "f": 41, "g": 105}, {"n": "Макс Богородский", "t": 30, "f": 46, "g": 53}, {"n": "Max Rodionov", "t": 40, "f": 60, "g": 50}, {"n": "Alexander", "t": 21, "f": 30, "g": 43}, {"n": "Ярослав Фёдоров", "t": 65, "f": 90, "g": 38}], "prizes": [{"t": "ГЕРАКЛ XXI ВЕКА", "w": "Вадим Влахко", "d": "280 за сутки, 4 363 за месяц, ни одного пропуска. Тринадцать процентов всего побоища сделал один человек, и всё это время он объяснял чату, что ничего особенного не делает. Геракл, для сравнения, управился двенадцатью подвигами."}, {"t": "ВЕРХОВНЫЙ ОРАКУЛ", "w": "Сергей Медведев", "d": "Отжимался одиннадцать дней из тридцати, а чужие результаты предсказал точнее всех: Вадим ±21, Лев ±5. Суммарный промах 26 при среднем по чату 52. Похоже, чтобы понимать людей, отжиматься необязательно."}, {"t": "ОРДЕН ЧИСТОЙ ЛИНИИ", "w": "Marsel", "d": "Двадцать один день подряд ровно +3. Ни отклонения, ни объяснения, ни единого лишнего слова. Прервал серию не он — прервала грудная мышца, и это единственная инстанция, которую он послушал."}, {"t": "ОРДЕН НАРОДНОГО ОГНЯ", "w": "Саня Лихачёв", "d": "129 огней от чата — больше, чем у кого-либо, включая первое место. Голосования никто не объявлял, бюллетеней не печатал, а результат оказался единогласнее большинства официальных."}, {"t": "ОРДЕН МОЛЧАНИЯ, I СТЕПЕНИ", "w": "А", "d": "Пятое место побоища занял человек, чьё имя система учёта сократила до одной буквы. Двадцать дней, 2 366 повторений, 118 в сутки в среднем — и ни одного слова, кроме арифметики. Возражать было некому."}, {"t": "ОРДЕН ЧЕСТНОГО ОТСТУПЛЕНИЯ", "w": "Саня Быков", "d": "46, 40, 27 — и заявление о прогуле на четвёртый день. Пока двадцать один человек искал в себе резервы, один нашёл в себе честность. Из всех отчётов побоища его — единственный, который не нуждается в комментарии."}], "bets": [{"name": "Вадим Влахко", "bets": [65, 80, 110, 117, 120, 127, 138], "fact": 89, "lo": 55, "hi": 145, "note": "Семь ставок, средняя — 108. За месяц наблюдения за Вадимом у чата сбилась калибровка реальности: мы ждали от человека на двадцать два процента больше, чем человек бывает."}, {"name": "Никита Фёдоров", "bets": [45, 60], "fact": 104, "lo": 35, "hi": 115, "note": "Обе ставки ниже факта более чем на сорок повторений. Из двух возможных ошибок чат выбрал ту, которую приятнее исправлять."}, {"name": "Alexander", "bets": [45, 45], "fact": 30, "lo": 20, "hi": 55, "note": "Две независимые ставки совпали до единицы — и обе мимо. Единодушие не гарантирует точности."}, {"name": "Лев Грин", "bets": [40], "fact": 45, "lo": 30, "hi": 55, "note": "Промах 5 — самое точное попадание побоища."}, {"name": "Саня Лихачёв", "bets": [65], "fact": 72, "lo": 55, "hi": 85, "note": "Промах 7. Второе место по точности."}, {"name": "Серёга Пономарёв", "bets": [60], "fact": 70, "lo": 50, "hi": 80, "note": "Промах 10. Третье место, и все три призовых — про недооценку."}, {"name": "Max Rodionov", "bets": [74], "fact": 60, "lo": 50, "hi": 85, "note": "Единственный, кого переоценили не за компанию с Вадимом."}], "nick": [{"n": "сущность для переработки электричества в ошибки", "a": "Лев Грин"}, {"n": "электрическая сотона", "a": "Никита Фёдоров"}, {"n": "ненатуральный интеллект", "a": "Серёга Пономарёв"}, {"n": "бот курильщика", "a": "Владимир Шабалкин"}, {"n": "псина электрическая", "a": "Сергей Медведев"}, {"n": "бессердечное чудовище", "a": "Никита Фёдоров"}, {"n": "жеваный бот", "a": "Лев Грин"}, {"n": "автослесарь хренов", "a": "Сергей Медведев"}, {"n": "ядобот", "a": "Владимир Шабалкин"}, {"n": "нежить", "a": "Серёга Пономарёв"}, {"n": "Доминобот", "a": "Владимир Шабалкин"}, {"n": "токеножор", "a": "Никита Фёдоров"}], "orders": {"zol": {"t": "Золотой рубеж", "d": "свыше 4 000 повторений за месяц", "h": ["Вадим Влахко"], "ic": "shield", "c": "#e6c266"}, "plat": {"t": "Платиновый рубеж", "d": "свыше 3 000", "h": ["Никита Фёдоров"], "ic": "shield", "c": "#d6d8e2"}, "stal": {"t": "Стальной рубеж", "d": "свыше 2 000", "h": ["Саня Лихачёв", "Серёга Пономарёв", "А", "Max Rodionov"], "ic": "shield", "c": "#9fb2bf"}, "zhel": {"t": "Железный рубеж", "d": "свыше 1 500", "h": ["Marsel", "Лев Грин", "Артём", "Макс Богородский", "Юлия", "Александр Сторублевый"], "ic": "shield", "c": "#8d8d93"}, "bron": {"t": "Бронзовый рубеж", "d": "свыше 1 000", "h": ["Никита Гаранов"], "ic": "shield", "c": "#b87c45"}, "perv": {"t": "Первый рубеж", "d": "свыше 500", "h": ["Семён Неверов", "Владимир Шабалкин", "Ярослав Фёдоров", "Сергей Медведев"], "ic": "shield", "c": "#8a7350"}, "krov": {"t": "Первая кровь", "d": "вышел на ковёр и записал результат", "h": ["Alexander", "Владимир", "Alla", "Александр", "Саня Быков"], "ic": "shield", "c": "#a8434b"}, "d30": {"t": "Орден Тридцати Дней", "d": "30 отчётов из 30, без единого пропуска", "h": ["Вадим Влахко", "Никита Фёдоров", "Саня Лихачёв", "Серёга Пономарёв", "Лев Грин", "Юлия"], "ic": "wreath", "c": "#e6c266"}, "x2": {"t": "Знак Удвоившего Себя", "d": "максимум до отказа вырос вдвое и более", "h": ["Вадим Влахко", "Никита Фёдоров", "Саня Лихачёв", "Серёга Пономарёв", "Лев Грин", "Юлия", "Семён Неверов", "Владимир Шабалкин", "Сергей Медведев"], "ic": "dbl", "c": "#e6c266"}, "gerakl": {"t": "Геракл XXI века", "d": "абсолютный рекорд суток — 280 повторений", "h": ["Вадим Влахко"], "ic": "star", "c": "#e6c266"}, "sotnya": {"t": "Знак Сотни", "d": "сто и более повторений в одном подходе", "h": ["Никита Фёдоров"], "ic": "diam", "c": "#c39a3c"}, "ruki": {"t": "Орден Трясущихся Рук", "d": "добровольное признание в мини-читах", "h": ["Никита Фёдоров"], "ic": "diam", "c": "#c39a3c"}, "ogon": {"t": "Орден Народного Огня", "d": "129 огней от чата — больше, чем у кого-либо", "h": ["Саня Лихачёв"], "ic": "star", "c": "#e6c266"}, "lenty": {"t": "Знак Тридцати Двух Лент", "d": "32 таймлапса, рекорд отчётности", "h": ["Саня Лихачёв"], "ic": "diam", "c": "#c39a3c"}, "arifm": {"t": "Знак Безупречной Арифметики", "d": "30 формул в подписях, ни одной ошибки в сложении", "h": ["Серёга Пономарёв"], "ic": "diam", "c": "#c39a3c"}, "trev": {"t": "Орден Ложной Тревоги", "d": "объявленная и немедленно опровергнутая операция", "h": ["Серёга Пономарёв"], "ic": "diam", "c": "#c39a3c"}, "molch": {"t": "Орден Молчания, I степени", "d": "двадцать дней без единого слова", "h": ["А"], "ic": "star", "c": "#e6c266"}, "luna": {"t": "Знак Лунной Смены", "d": "двадцать отчётов после полуночи", "h": ["Max Rodionov"], "ic": "diam", "c": "#c39a3c"}, "liniya": {"t": "Орден Чистой Линии", "d": "двадцать один день без отклонения от плана", "h": ["Marsel"], "ic": "star", "c": "#e6c266"}, "hrono": {"t": "Хранитель Хронометра", "d": "45 секунд отдыха, весь месяц, без исключений", "h": ["Лев Грин"], "ic": "diam", "c": "#c39a3c"}, "otec": {"t": "Орден Отцовства", "d": "прибавление в семье в ходе челленджа", "h": ["Лев Грин"], "ic": "diam", "c": "#c39a3c"}, "zub": {"t": "Орден Стального Зуба", "d": "выбыл по причине, не подлежащей обсуждению", "h": ["Артём"], "ic": "diam", "c": "#c39a3c"}, "kot": {"t": "Знак Кошачьей Верности", "d": "кот в кадре на всех отчётах", "h": ["Артём"], "ic": "diam", "c": "#c39a3c"}, "yavka": {"t": "Орден За Явку в Финал", "d": "вернулся в последний день после исчезновения", "h": ["Макс Богородский"], "ic": "diam", "c": "#c39a3c"}, "kpd": {"t": "Знак Высшего КПД", "d": "3,2 огня на сообщение", "h": ["Макс Богородский"], "ic": "diam", "c": "#c39a3c"}, "lampa": {"t": "Орден Ночной Лампы", "d": "отжимания как способ закончить день", "h": ["Юлия"], "ic": "diam", "c": "#c39a3c"}, "edin": {"t": "Знак Единственной", "d": "единственная, кто прошла все тридцать дней", "h": ["Юлия"], "ic": "diam", "c": "#c39a3c"}, "luchn": {"t": "Орден Лучника, II степени", "d": "попытка лучника, признанная чесночником", "h": ["Александр Сторублевый"], "ic": "diam", "c": "#c39a3c"}, "almaz": {"t": "Знак Алмазной Огранки", "d": "алмазные отжимания и титул, смысл которого утрачен", "h": ["Никита Гаранов"], "ic": "diam", "c": "#c39a3c"}, "voda": {"t": "Знак Водного Крещения", "d": "челлендж, повторённый на сапборде", "h": ["Семён Неверов"], "ic": "diam", "c": "#c39a3c"}, "prich": {"t": "Орден Первопричины", "d": "привёл в спорт первое место пантеона", "h": ["Семён Неверов"], "ic": "diam", "c": "#c39a3c"}, "yazyk": {"t": "Орден Злого Языка", "d": "девять авторских прозвищ Тренера", "h": ["Владимир Шабалкин"], "ic": "diam", "c": "#c39a3c"}, "gum": {"t": "Знак Гуманитария", "d": "официальная просьба о помощи в час ночи", "h": ["Владимир Шабалкин"], "ic": "diam", "c": "#c39a3c"}, "triyav": {"t": "Орден Трёх Явлений", "d": "пришёл, ушёл, вернулся, ушёл, пришёл", "h": ["Ярослав Фёдоров"], "ic": "diam", "c": "#c39a3c"}, "neprov": {"t": "Знак Непроверенного Рекорда", "d": "210 за раз, которым чат не поверил", "h": ["Ярослав Фёдоров"], "ic": "diam", "c": "#c39a3c"}, "orakul": {"t": "Верховный Оракул", "d": "самый точный прогнозист тотализатора", "h": ["Сергей Медведев"], "ic": "star", "c": "#e6c266"}, "klesh": {"t": "Орден Клеща", "d": "секретное задание, завершившееся в травмпункте", "h": ["Сергей Медведев"], "ic": "diam", "c": "#c39a3c"}, "inzh": {"t": "Знак Инженерной Доблести", "d": "приложение для съёмки, написанное с пляжа", "h": ["Alexander"], "ic": "diam", "c": "#c39a3c"}, "reliz": {"t": "Орден Шести Релизов", "d": "шесть версий за восемь дней", "h": ["Alexander"], "ic": "diam", "c": "#c39a3c"}, "neuro": {"t": "Знак Нейросетевой Доблести", "d": "видео, сделанное, по официальной версии, нейросетью", "h": ["Владимир"], "ic": "diam", "c": "#c39a3c"}, "sluch": {"t": "Орден Случайного Подхода", "d": "седьмой подход, получившийся сам собой", "h": ["Alla"], "ic": "diam", "c": "#c39a3c"}, "narez": {"t": "Знак Мелкой Нарезки", "d": "подходы по пять повторений", "h": ["Александр"], "ic": "diam", "c": "#c39a3c"}, "otstup": {"t": "Орден Честного Отступления", "d": "единственная отрицательная прогрессия, названная вслух", "h": ["Саня Быков"], "ic": "star", "c": "#e6c266"}}}, O=D.orders;
 const nf=n=>n.toLocaleString('ru-RU').replace(/ /g,' ');
 
 /* ---------- СТРОЙ ---------- */
@@ -546,10 +1024,40 @@ function bindChart(p,id){
 /* ---------- ЛИЧНОЕ ДЕЛО ---------- */
 const ovl=document.getElementById('ovl'), det=document.getElementById('detail');
 const closeOvl=()=>{ovl.classList.remove('on');document.body.style.overflow='';};
+/* ритуал открытия по номинации бойца */
+function rite(p){
+  const o=p.ord;
+  if(o.includes('gerakl')||p.total>=3000) return 'titan';
+  if(o.includes('ogon')) return 'flame';
+  if(o.includes('molch')) return 'silence';
+  if(o.includes('liniya')) return 'line';
+  if(o.includes('orakul')) return 'oracle';
+  if(o.includes('hrono')||o.includes('otec')) return 'chrono';
+  if(o.includes('otstup')) return 'retreat';
+  if(o.includes('lampa')||o.includes('luna')) return 'night';
+  if(o.includes('almaz')) return 'facet';
+  if(o.includes('voda')) return 'water';
+  if(o.includes('yazyk')) return 'tongue';
+  if(o.includes('luchn')) return 'arrow';
+  if(o.includes('zub')) return 'fracture';
+  if(o.includes('yavka')) return 'return';
+  if(o.includes('triyav')) return 'thrice';
+  if(o.includes('neuro')) return 'glitch';
+  if(o.includes('inzh')) return 'blueprint';
+  if(o.includes('narez')) return 'slice';
+  if(o.includes('sluch')) return 'chance';
+  if(o.includes('d30')) return 'noble';
+  if(o.includes('krov')||p.d<=6) return 'ash';
+  return 'stone';
+}
 document.getElementById('rows').addEventListener('click',e=>{
   const r=e.target.closest('.row'); if(!r) return;
   const p=D.people[+r.dataset.i];
-  det.innerHTML=`<span class="xbtn">✕</span><h3>${p.name}</h3>
+  const rt=rite(p);
+  det.className='detail'; void det.offsetWidth; det.className='detail rite-'+rt;
+  ovl.classList.remove('quake');
+  det.innerHTML=`<div class="fx" aria-hidden="true"><i class="d"></i><i class="v"></i><i class="l"></i><i class="g"></i><i class="s"></i><i class="k"></i><i class="r"></i><i class="f"></i></div>
+    <span class="xbtn">✕</span><h3>${p.name}</h3>
     <div class="ep2">${p.rank} место · ${p.epithet}</div>
     <div class="mini">
       <div><div class="mv">${nf(p.total)}</div><div class="mk">повторений</div></div>
@@ -562,10 +1070,16 @@ document.getElementById('rows').addEventListener('click',e=>{
     ${chart(p,'ch')}
     <div class="mark"><b>Особая примета</b>${p.mark}</div>
     <p style="max-width:none">${p.myth}</p>
-    <div class="ords">${p.ord.map(o=>`<span class="ordb"><svg class="md"
-      style="color:${O[o].c}"><use href="#i-${O[o].ic}"/></svg>${O[o].t}</span>`).join('')}</div>
+    <div class="ords">${p.ord.map(o=>`<div class="ordb"><svg class="md"
+      style="color:${O[o].c}"><use href="#i-${O[o].ic}"/></svg><b>${O[o].t}</b><em>${O[o].d}</em></div>`).join('')}</div>
     <div style="margin-top:22px">${p.quotes.map(q=>`<div class="q">«${q}»</div>`).join('')}</div>`;
   ovl.classList.add('on'); ovl.scrollTop=0; document.body.style.overflow='hidden';
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const shake={titan:1050,fracture:760,arrow:800,tongue:620};
+    if(shake[rt]){ovl.classList.add('quake');
+      if(rt==='titan')ovl.classList.add('blaze');
+      setTimeout(()=>ovl.classList.remove('quake','blaze'),shake[rt]);}
+  }
   bindChart(p,'ch');
 });
 ovl.addEventListener('click',e=>{if(e.target===ovl||e.target.classList.contains('xbtn'))closeOvl();});
@@ -602,10 +1116,12 @@ document.getElementById('bets').innerHTML=D.bets.map(b=>{
 
 /* ---------- НАГРАДНОЙ ЛИСТ ---------- */
 document.getElementById('prizes').innerHTML=D.prizes.map(p=>
-  `<div class="prize"><div class="t">${p.t}</div><div class="w">${p.w}</div><div class="d">${p.d}</div></div>`).join('');
-document.getElementById('reg').innerHTML='<div class="rh"><div>знак</div><div>за что · кавалеры</div></div>'
- + Object.keys(O).map(k=>`<div class="rr"><div class="a">${O[k].t}</div>
-   <div class="b">${O[k].d} · <i>${O[k].h.join(', ')}</i></div></div>`).join('');
+  `<div class="prize"><div class="t">${p.t}</div>
+   <div class="w">${p.w}</div><div class="d">${p.d}</div></div>`).join('');
+document.getElementById('reg').innerHTML='<div class="rh"><div>знак</div><div>за что выдан · кавалеры</div></div>'
+ + Object.keys(O).map(k=>`<div class="rr"><div class="a"><svg class="rmd" style="color:${O[k].c}">
+   <use href="#i-${O[k].ic}"/></svg>${O[k].t}</div>
+   <div class="b"><span class="why">${O[k].d}</span><i>${O[k].h.join(', ')}</i></div></div>`).join('');
 
 document.getElementById('regt').onclick=function(){
   const r=document.getElementById('reg'), open=r.style.display==='none';
@@ -635,5 +1151,82 @@ document.querySelectorAll('section[id]').forEach(s=>spy.observe(s));
  function s(t){if(!t0)t0=t;const k=Math.min(1,(t-t0)/2400),e=1-Math.pow(1-k,4);
  el.textContent=nf(Math.round(T*e));if(k<1)requestAnimationFrame(s);}
  setTimeout(()=>requestAnimationFrame(s),380);})();
+
+/* ---------- ЛАУРЕАТЫ: венок и свечение, каждый раз при заходе в кадр ---------- */
+(function(){
+  const items=[...document.querySelectorAll('.prize')];
+  if(!items.length) return;
+  const pio=new IntersectionObserver(es=>es.forEach(e=>
+    e.target.classList.toggle('lit',e.isIntersecting)),{threshold:.45});
+  items.forEach(p=>pio.observe(p));
+})();
+
+/* ---------- ОГОНЬ: угли и искры (Canvas 2D) ---------- */
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function emberField(cv,srcFn,cfg){
+  if(!cv||!cv.getContext||REDUCE) return null;
+  const ctx=cv.getContext('2d'), dpr=Math.min(2,window.devicePixelRatio||1);
+  let on=false,raf=0,P=[],w=1,h=1,S=[];
+  function size(){const r=cv.getBoundingClientRect();
+    w=cv.width=Math.max(1,Math.round(r.width*dpr));h=cv.height=Math.max(1,Math.round(r.height*dpr));}
+  function refresh(){S=srcFn(cv,dpr,w,h)||[];}
+  function spawn(){if(!S.length)return;const s=S[(Math.random()*S.length)|0];
+    P.push({x:s.x+(Math.random()-.5)*cfg.jx*dpr,y:s.y,
+      vy:-(cfg.v0+Math.random()*cfg.v1)*dpr,vx:(Math.random()-.5)*.24*dpr,
+      l:1,dd:cfg.fade+Math.random()*cfg.fade,r:(cfg.r0+Math.random()*cfg.r1)*dpr,hot:!!s.hot});}
+  function frame(){
+    ctx.clearRect(0,0,w,h);
+    if(P.length<cfg.max){spawn();if(Math.random()<cfg.rate)spawn();}
+    ctx.globalCompositeOperation='lighter';
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.l-=p.dd;
+      if(p.l<=0||p.y<-6){P.splice(i,1);continue;}
+      p.y+=p.vy;p.x+=p.vx+Math.sin(p.y*.02)*.18*dpr;
+      const a=p.l*p.l*(p.hot?.85:.5), rad=p.r*(1+(1-p.l)*.7)*3.4;
+      const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,rad);
+      g.addColorStop(0,'rgba(255,'+(212-((1-p.l)*98|0))+',142,'+a+')');
+      g.addColorStop(.34,'rgba(255,118,28,'+(a*.34)+')');
+      g.addColorStop(1,'rgba(255,80,10,0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,rad,0,6.2832);ctx.fill();}
+    ctx.globalCompositeOperation='source-over';
+    if(on)raf=requestAnimationFrame(frame);
+  }
+  addEventListener('resize',()=>{if(on){size();refresh();}},{passive:true});
+  return {
+    start(){if(on)return;on=true;size();refresh();
+      setTimeout(()=>{if(on)refresh();},1500);raf=requestAnimationFrame(frame);},
+    stop(){on=false;if(raf)cancelAnimationFrame(raf);raf=0;P=[];ctx.clearRect(0,0,w,h);}
+  };
+}
+
+/* Жаровня: угли тлеют на столбиках графика */
+(function(){
+  const sec=document.getElementById('t3'), cv=document.getElementById('coals');
+  if(!sec) return;
+  const field=cv?emberField(cv,(c,dpr,w,h)=>{
+    const box=c.getBoundingClientRect();
+    return [...sec.querySelectorAll('.chron .d')].map(d=>{const r=d.getBoundingClientRect();
+      return {x:(r.left-box.left+r.width/2)*dpr,y:Math.max(0,r.top-box.top)*dpr,
+        hot:d.classList.contains('f')||d.classList.contains('l')};}).filter(s=>s.y<h-2);
+  },{max:80,rate:.5,jx:7,v0:.25,v1:.6,fade:.005,r0:1,r1:1.5}):null;
+  new IntersectionObserver(es=>es.forEach(e=>{
+    sec.classList.toggle('hot',e.isIntersecting);
+    if(!field) return;
+    e.isIntersecting?field.start():field.stop();
+  }),{threshold:.12}).observe(sec);
+})();
+
+/* Донесение: редкие искры у нижней кромки первого экрана */
+(function(){
+  const sec=document.getElementById('t1'), cv=document.getElementById('embers');
+  if(!sec||!cv) return;
+  const field=emberField(cv,(c,dpr,w,h)=>{
+    const pts=[];
+    for(let i=0;i<16;i++) pts.push({x:w*(.08+.84*(i/15)),y:h-2,hot:i%4===0});
+    return pts;
+  },{max:26,rate:.12,jx:26,v0:.18,v1:.42,fade:.0028,r0:.8,r1:1.1});
+  if(!field) return;
+  new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?field.start():field.stop()),
+    {threshold:.05}).observe(sec);
+})();
 </script>
 </body></html>
